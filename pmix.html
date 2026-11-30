@@ -247,6 +247,22 @@ const KIDS_OWN_CATEGORY = true;
 // Unit price at/above which a by-the-bottle wine line gets the cellar marker in Somm view.
 const CELLAR_MIN = 150;
 
+/* UPDATED Nov 29: mapped week-of-Nov-23 (Thanksgiving) uncategorized items.
+   - Creamed Spinach + Sub Side Salad → 'sides' (a holiday side dish and a $6
+     side-salad substitution), mirroring the existing garlic spinach override.
+   - Thanksgiving retail wine program — holiday to-go bottles rung on dedicated
+     "Thanksgiving …" buttons, so the ^btl / bin-number wine rules all miss them:
+     Thanksgiving 6 Pk Chenin Blanc (a six-pack — unmistakably off-premise),
+     Thanksgiving BTL Vacqueryas and Thanksgiving BTL Guyon → 'retail', so these
+     to-go bottles stay OUT of the on-premise wine program's glass/bottle split
+     and the cellar numbers. CONFIRM each: if a "Thanksgiving BTL …" was actually
+     a bottle poured/served at the table, move it to 'wine' (and add a
+     WINE_SERVICE_OVERRIDES 'bottle' entry so the Somm split places it).
+   - SERVER JACKET ($20 uniform charge, not menu product) → ITEM_EXCLUDES.
+   - En Chenin Staff Btl ($20 staff bottle, not a guest sale) → caught by the new
+     /\bstaff\s+(btl|bottle)\b/ EXCLUDE_PATTERN, which also catches any future
+     "… Staff Btl" line. isStaffOrComp() misses these because it needs a dash
+     before "staff", which the Toast button names don't have. */
 /* UPDATED Nov 23: new 'retail' category for off-premise bottle sales. The generic
    "Wine" button (rung at ~$360 ea — that's a retail bottle, not a $45 by-the-glass
    pour) and RETAIL Pommard both move OUT of Wine and into 'retail', so off-premise
@@ -373,6 +389,17 @@ const ITEM_OVERRIDES = {
   // Week of Nov 15 uncategorized items — now fixed
   'retail pommard': 'retail',                  // retail/off-premise Pommard bottle (~$360 ea) — red Burgundy sold to-go. Its own 'retail' category, not Wine, so it stays out of the cellar/by-the-bottle numbers. Also caught by the /^retail\b/ rule below. (Nov 23)
   'cranberry mule': 'cocktail',                // seasonal cranberry mule (~$20) — a bare "mule" isn't in the cocktail regex; only "moscow mule" is
+  // Week of Nov 23 (Thanksgiving) uncategorized items — now fixed (Nov 29)
+  'creamed spinach': 'sides',                  // holiday side dish — mirrors garlic spinach
+  'sub side salad': 'sides',                   // $6 side-salad substitution, not a starter salad
+  // Thanksgiving retail wine program — holiday to-go bottles rung on dedicated
+  // "Thanksgiving …" buttons (so ^btl / bin-number rules all miss them). Own
+  // 'retail' category keeps them out of the on-premise wine numbers.
+  // CONFIRM: if any was actually a bottle poured/served at the table, move it to
+  // 'wine' (and add a WINE_SERVICE_OVERRIDES 'bottle' entry).
+  'thanksgiving 6 pk chenin blanc': 'retail',  // six-pack — unmistakably off-premise
+  'thanksgiving btl vacqueryas': 'retail',     // Vacqueyras to-go bottle (Toast button misspells it)
+  'thanksgiving btl guyon': 'retail',          // Domaine Guyon to-go bottle
 };
 
 /* UPDATED Oct 5: Fondue Add-ons ($0 modifier ring) excluded */
@@ -381,10 +408,15 @@ const ITEM_EXCLUDES = new Set([
   'do not make',
   'fondue add-ons',
   'fondue add ons',
+  'server jacket',                 // $20 uniform charge, not menu product (Nov 29)
 ]);
 const EXCLUDE_PATTERNS = [
   /\bseat\s*\d+\b/,                 // "Tartar Sauce Seat 4" — seat note, not a sale
   /^no make\b|^don'?t make\b/,
+  // Staff bottle purchases — "En Chenin Staff Btl" and any future "… Staff Btl/
+  // Bottle" line. Not a guest sale. isStaffOrComp() needs a dash before "staff",
+  // which these Toast button names don't have. (Nov 29)
+  /\bstaff\s+(btl|bottle)s?\b/,
   // Toast menu-hierarchy subtotal rows — the bin-range roll-ups like "200's",
   // "1000's", "90-100's" and "B000's - Blacksmith" (the B-series / "Blacksmith"
   // cellar group). They just repeat their child bottles' totals, so counting one
