@@ -392,6 +392,12 @@ const ITEM_OVERRIDES = {
   // Week of Nov 23 (Thanksgiving) uncategorized items — now fixed (Nov 29)
   'creamed spinach': 'sides',                  // holiday side dish — mirrors garlic spinach
   'sub side salad': 'sides',                   // $6 side-salad substitution, not a starter salad
+  // Week of Nov 29 uncategorized items — now fixed (Dec 7)
+  'brussels and lardon': 'sides',              // Brussels sprouts w/ lardons — a side; not in the sides regex
+  'brussels and lardons': 'sides',             // plural spelling, just in case
+  // "Thanksgiving 6 Pack Vacqueryas" — the "6 Pack" wording slips past the existing
+  // "6 pk"/BTL overrides. Off-premise six-pack, so 'retail' (out of the wine program). (Dec 7)
+  'thanksgiving 6 pack vacqueryas': 'retail',
   // Thanksgiving retail wine program — holiday to-go bottles rung on dedicated
   // "Thanksgiving …" buttons (so ^btl / bin-number rules all miss them). Own
   // 'retail' category keeps them out of the on-premise wine numbers.
@@ -409,6 +415,11 @@ const ITEM_EXCLUDES = new Set([
   'fondue add-ons',
   'fondue add ons',
   'server jacket',                 // $20 uniform charge, not menu product (Nov 29)
+  // Toast menu-hierarchy SUBTOTAL row: "Wine Events" rolls up its BTL/6-PK/MAG
+  // children (which are listed and counted individually), so counting it too
+  // double-counts the whole section — and its blended $71.82 avg is a category
+  // average, not a real ring. Exclude the rollup; the children stand on their own. (Dec 7)
+  'wine events',
 ]);
 const EXCLUDE_PATTERNS = [
   /\bseat\s*\d+\b/,                 // "Tartar Sauce Seat 4" — seat note, not a sale
