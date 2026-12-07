@@ -226,6 +226,12 @@ function parsePaste(raw) {
   if (dateMatch) dateRange = dateMatch[1].trim();
 
   for (const line of lines) {
+    // "Open items" is the last section of the export — open tabs, comps,
+    // gift-card top-ups, party deposits, gratuities, and arbitrary open-check
+    // names (plus the scrambled one-value-per-line page-tail that PDF copies
+    // leave behind). None of it is product mix, so stop reading here.
+    if (/^open items\b/i.test(line)) break;
+
     const m = line.match(/^(.+?)\s+([\d,.]+)\s+\$([\d,.]+)(?:\s+\$([\d,.]+))?\s*$/);
     if (!m) continue;
     const name = m[1].trim();
