@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>River Pointe Inn — Upload to Chef View</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxNDEyMGUiLz48dGV4dCB4PSIzMiIgeT0iNDYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYjA4ZDNlIiBmb250LXN0eWxlPSJpdGFsaWMiPlI8L3RleHQ+PC9zdmc+">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxNDEyMGUiLz48dGV4dCB4PSIzMiIgeT0iNDYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYjA4ZDNlIiBmb250LXN0eWxlPSJpdGFsaWMiPlI8L3RleHQ+PC9zdmc+">
+<title>River Pointe Inn — Weekly Mix</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -15,372 +16,1619 @@
   --accent: #2a5f3c; --up: #1a7a3a; --down: #b83030; --r: 6px;
 }
 body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; line-height: 1.5; }
-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 32px; }
+header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .logo { font-family: 'DM Serif Display', serif; font-size: 20px; }
 .logo span { font-style: italic; color: var(--text-2); font-size: 17px; }
-.wrap { max-width: 760px; margin: 24px auto; padding: 0 20px; }
-.paste-card { background: var(--surface); border: 1.5px dashed var(--border-strong); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-.paste-card.has-data { border-style: solid; border-color: var(--accent); }
-.paste-label { font-size: 12px; font-weight: 500; color: var(--text-2); }
-.paste-card textarea { width: 100%; height: 120px; border: 1px solid var(--border); border-radius: var(--r); padding: 8px 10px; font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--text); background: var(--bg); resize: vertical; outline: none; }
-.paste-card textarea:focus { border-color: var(--accent); }
-.spec-input { width: 100%; border: 1px solid var(--border); border-radius: 4px; padding: 5px 7px; font-size: 12px; background: var(--bg); outline: none; }
-.spec-input:focus { border-color: var(--accent); }
-.spec-na { font-size: 11px; color: var(--text-3); font-style: italic; }
-.action-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
-.btn { border: none; border-radius: var(--r); padding: 10px 24px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; }
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { opacity: 0.88; }
-.btn-primary:disabled { opacity: 0.5; cursor: default; }
-.btn-secondary { background: transparent; color: var(--text-2); border: 1px solid var(--border-strong); }
-#status { font-size: 13px; color: var(--text-3); }
-#status.success { color: var(--up); font-weight: 500; }
-#status.error { color: var(--down); }
-.hint { font-size: 12px; color: var(--text-3); margin-bottom: 16px; }
-.hint code { background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 1px 5px; font-size: 11px; }
-.pdf-drop { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px; border: 1px solid var(--border); border-radius: var(--r); background: var(--bg); }
-.pdf-drop input[type=file] { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--text-2); }
-.pdf-drop input[type=file]::file-selector-button { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: #fff; background: var(--accent); border: none; border-radius: var(--r); padding: 7px 14px; margin-right: 10px; cursor: pointer; }
-.pdf-drop input[type=file]::file-selector-button:hover { opacity: 0.88; }
-.pdf-hint { font-size: 11px; color: var(--text-3); }
-.divider { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.login-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: var(--bg); }
+.login-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 40px; width: 100%; max-width: 380px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin: 0 20px; }
+.login-card h1 { font-family: 'DM Serif Display', serif; font-size: 24px; margin-bottom: 4px; }
+.login-card p { font-size: 13px; color: var(--text-3); margin-bottom: 24px; }
+.login-card input { width: 100%; border: 1px solid var(--border-strong); border-radius: var(--r); padding: 10px 12px; font-family: 'DM Sans', sans-serif; font-size: 15px; margin-bottom: 14px; outline: none; }
+.login-card input:focus { border-color: var(--accent); }
+.login-card button { width: 100%; background: var(--accent); color: #fff; border: none; border-radius: var(--r); padding: 11px; font-size: 14px; font-weight: 500; cursor: pointer; }
+.login-card button:hover { opacity: 0.88; }
+.login-error { color: var(--down); font-size: 12px; margin-bottom: 12px; min-height: 16px; }
+
+.main-content { display: none; }
+.main-content.authed { display: block; }
+
+.loading { text-align: center; padding: 60px 20px; color: var(--text-3); }
+.loading-spinner { display: inline-block; width: 26px; height: 26px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#dashboard { margin: 20px 32px 40px; display: none; }
+#dashboard.active { display: block; }
+@media (max-width: 700px) { #dashboard { margin: 16px 14px 40px; } }
+
+.header-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.week-label { font-size: 13px; color: var(--text-2); }
+.uploaded-label { font-size: 11px; color: var(--text-3); }
+.logout-btn { font-size: 12px; color: var(--text-3); background: transparent; border: 1px solid var(--border-strong); padding: 6px 12px; border-radius: var(--r); cursor: pointer; }
+.logout-btn:hover { color: var(--text-2); }
+
+.toggle-section { display: flex; align-items: center; gap: 10px; }
+.toggle-group { display: flex; gap: 8px; }
+.toggle-divider { width: 1px; align-self: stretch; background: var(--border-strong); margin: 3px 2px; }
+.toggle-btn { background: var(--surface); color: var(--text-2); border: 1px solid var(--border-strong); border-radius: 20px; padding: 8px 20px; font-family: 'DM Sans', sans-serif; font-size: 13px; cursor: pointer; font-weight: 500; }
+.toggle-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Uncategorized-item warning — surfaces Toast mapping problems instead of
+   letting unknown items silently inflate the Entrées category. */
+.warn-box { background: #fdf6dd; border: 1px solid #e6d9a8; border-radius: var(--r); padding: 12px 14px; margin-bottom: 14px; font-size: 12.5px; color: #4f4326; line-height: 1.6; }
+.warn-box b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; color: #6b5a2a; }
+.warn-box .warn-items { color: var(--text); }
+.warn-box code { background: rgba(0,0,0,0.06); padding: 1px 5px; border-radius: 3px; font-size: 11.5px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.warn-box .warn-hint { color: #7a6a3a; font-size: 11.5px; margin-top: 5px; }
+.warn-box .warn-keys { color: #7a6a3a; font-size: 11px; margin-top: 4px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; }
+.kpi-label { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.kpi-val { font-family: 'DM Serif Display', serif; font-size: 24px; line-height: 1.1; color: var(--text); }
+.kpi-sub { font-size: 11px; color: var(--text-3); margin-top: 4px; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px 18px; margin-bottom: 14px; }
+.card-title { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin-bottom: 14px; }
+.card-title span { font-family: 'DM Serif Display', serif; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--text); margin-right: 8px; }
+/* Hint text inside a card title — beats the generic .card-title span rule so it
+   stays a small sans note rather than inheriting the serif heading style. */
+.card-title .ct-hint { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0; text-transform: none; color: var(--text-3); font-weight: 400; margin-right: 0; }
+
+.somm-muted { font-size: 11px; color: var(--text-3); margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+
+.cat-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; cursor: pointer; border-radius: 4px; }
+.cat-row:hover { background: #f1efe8; }
+.cat-row:last-child { border-bottom: none; }
+.hm-cat-section.flash { animation: hmflash 1.6s ease; }
+@keyframes hmflash { 0% { background: #fdf6dd; } 100% { background: transparent; } }
+.hm-cat-section { border-radius: 6px; scroll-margin-top: 70px; margin-bottom: 18px; }
+.cat-header-row { display: flex; align-items: center; gap: 10px; padding: 0 0 7px; border-bottom: 2px solid var(--border); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); font-weight: 500; }
+.cat-share { width: 44px; text-align: right; color: var(--text-2); font-size: 12px; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.cat-rank { width: 22px; text-align: right; color: var(--text-3); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.cat-name { width: 190px; color: var(--text); font-weight: 500; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cat-bar { flex: 1; height: 18px; background: #e6e3d8; border-radius: 3px; overflow: hidden; min-width: 40px; position: relative; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04); }
+.cat-bar-fill { display: block; height: 100%; border-radius: 3px; transition: width 0.3s ease; min-width: 3px; }
+.cat-bar::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(to right,
+    transparent 0, transparent calc(25% - 1px),
+    rgba(0,0,0,0.10) calc(25% - 1px), rgba(0,0,0,0.10) 25%);
+}
+.cat-axis { flex: 1; min-width: 40px; }
+.axis-scale { display: flex; justify-content: space-between; width: 100%; font-variant-numeric: tabular-nums; }
+.axis-scale span { font-size: 9px; color: var(--text-3); letter-spacing: 0; }
+.cat-val { width: 84px; text-align: right; color: var(--text); font-variant-numeric: tabular-nums; font-weight: 500; flex-shrink: 0; }
+.cat-sub { width: 70px; text-align: right; color: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.cat-delta { width: 58px; text-align: right; font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.cat-delta.up { color: var(--up); }
+.cat-delta.down { color: var(--down); }
+.cat-delta.flat { color: var(--text-3); }
+@media (max-width: 700px) {
+  header { padding: 12px 14px; }
+  .logo { font-size: 17px; }
+  .logo span { font-size: 14px; }
+  .header-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .toggle-section { width: 100%; flex-direction: column; align-items: stretch; }
+  .toggle-group { width: 100%; }
+  .toggle-divider { display: none; }
+  .toggle-btn { flex: 1; text-align: center; padding: 10px 0; font-size: 14px; }
+  .kpi-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .kpi { padding: 10px 10px; }
+  .kpi-val { font-size: 18px; }
+  .kpi-sub { display: none; }
+  .card { padding: 12px 12px; }
+
+  .cat-header-row { display: none; }
+  .cat-row {
+    display: grid;
+    grid-template-columns: 22px 1fr auto auto auto;
+    grid-template-areas: "rank name share val delta" "bar bar bar bar bar";
+    gap: 4px 8px;
+    padding: 10px 0;
+  }
+  .cat-rank { grid-area: rank; width: auto; font-size: 12px; text-align: left; padding-top: 1px; }
+  .cat-name { grid-area: name; width: auto; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-top: 1px; }
+  .cat-share{ grid-area: share; display: inline; width: auto; font-size: 11px; padding-top: 3px; color: var(--text-3); }
+  .cat-val  { grid-area: val;  width: auto; font-size: 13px; padding-top: 1px; }
+  .cat-delta{ grid-area: delta; width: auto; font-size: 11px; padding-top: 3px; padding-left: 6px; }
+  .cat-bar  { grid-area: bar; height: 12px; margin-top: 2px; min-width: 0; }
+  .cat-sub { display: none; }
+
+  .hm-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .hm-cell { padding: 10px 12px; min-height: 44px; }
+  .hm-cat-header { flex-wrap: wrap; row-gap: 2px; }
+  .hm-cat-rev { width: 100%; margin-left: 17px; order: 3; }
+}
+@media (max-width: 420px) {
+  .hm-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .kpi:nth-child(3) { grid-column: 1 / -1; }
+}
+
+.hm-cat-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; cursor: pointer; user-select: none; min-height: 32px; }
+.hm-cat-label { font-size: 13px; font-weight: 500; color: var(--text); }
+.hm-cat-rev { font-size: 11px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.hm-cat-toggle { font-size: 11px; color: var(--text-3); margin-left: auto; }
+.leg-dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+.hm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 5px; }
+.hm-grid.collapsed { display: none; }
+.hm-cell { border-radius: 4px; padding: 10px 12px; border-left: 4px solid transparent; }
+.hm-name { font-size: 12px; font-weight: 500; line-height: 1.35; }
+.hm-meta { font-size: 11px; font-weight: 400; margin-top: 3px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.hm-delta { font-size: 11px; font-weight: 500; margin-top: 3px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.hm-shift-rows { margin-top: 6px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.25); }
+.hm-shift-row { display: flex; align-items: baseline; gap: 6px; font-size: 11px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.hm-shift-day { width: 30px; font-weight: 600; flex-shrink: 0; }
+.hm-day-cell { border-radius: 4px; padding: 9px 11px; border-left: 4px solid transparent; }
+.hm-day-label { font-size: 11px; font-weight: 600; letter-spacing: 0.03em; }
+.hm-day-val { font-size: 15px; font-weight: 500; margin-top: 2px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.hm-day-sub { font-size: 10px; margin-top: 1px; }
+.hm-pinned-badge { display: inline-block; font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: #e8f2ec; border: 1px solid #c7dccf; border-radius: 10px; padding: 1px 7px; margin-left: 6px; vertical-align: middle; }
+.hm-warn-badge { display: inline-block; font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8a6d1a; background: #fdf6dd; border: 1px solid #e6d9a8; border-radius: 10px; padding: 1px 7px; margin-left: 6px; vertical-align: middle; }
+.hm-cellar-badge { display: inline-block; margin-left: 5px; color: #b8942a; font-size: 11px; vertical-align: baseline; }
+.kpi-delta { display: inline-block; font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 10px; margin-top: 5px; }
+.kpi-delta.up { background: #e8f5ed; color: var(--up); }
+.kpi-delta.down { background: #faeaea; color: var(--down); }
+.kpi-delta.flat { background: #f1efe8; color: var(--text-3); }
+
+.error-box { text-align: center; padding: 60px 20px; color: var(--down); }
+.error-box p.small { font-size: 12px; color: var(--text-3); margin-top: 10px; }
+.retry-btn { margin-top: 16px; background: var(--accent); color: #fff; border: none; border-radius: var(--r); padding: 9px 22px; font-family: 'DM Sans', sans-serif; font-size: 13px; cursor: pointer; }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">River Pointe Inn <span>— upload to chef view</span></div>
-</header>
+<div class="login-screen" id="login-screen">
+  <div class="login-card">
+    <h1>Weekly Product Mix</h1>
+    <p>River Pointe Inn</p>
+    <div id="login-error" class="login-error"></div>
+    <input type="password" id="password-input" placeholder="Password" autocomplete="current-password">
+    <button onclick="authenticate()">View this week</button>
+  </div>
+</div>
 
-<div class="wrap">
-  <p class="hint">Paste this week's Toast product mix export and hit upload. Last week is saved automatically — when you upload a new week, the old one rotates into "last week" on its own. Re-uploading the same week just replaces it.</p>
+<div class="main-content" id="main-content">
+  <header>
+    <div class="logo">River Pointe Inn <span>— weekly mix</span></div>
+    <button class="logout-btn" onclick="logout()">Log out</button>
+  </header>
 
-  <div class="paste-card" style="border-style:solid;">
-    <div class="paste-label">Upload key <span style="font-weight:400;color:var(--text-3);">(entered once — saved in this browser only)</span></div>
-    <input type="password" id="upload-key" placeholder="Paste the upload key..." autocomplete="off"
-      style="width:100%;border:1px solid var(--border);border-radius:var(--r);padding:8px 10px;font-family:'DM Sans',sans-serif;font-size:12px;background:var(--bg);outline:none;"
-      oninput="localStorage.setItem('rpi_upload_key', this.value)">
+  <div id="loading" class="loading" style="display:none;">
+    <div class="loading-spinner"></div>
+    <p style="margin-top:12px;">Loading this week's mix...</p>
   </div>
 
-  <div class="paste-card" id="card-this">
-    <div class="paste-label">This week's Toast product mix export</div>
-    <div class="pdf-drop">
-      <input type="file" id="pdf-file" accept="application/pdf,.pdf" onchange="handlePdf(this)">
-      <span class="pdf-hint">Pick the Toast <strong>PDF</strong> — it's read straight from the file (columns and all), no copy-paste needed.</span>
+  <div id="error-box" class="error-box" style="display:none;"></div>
+
+  <div id="dashboard">
+    <div class="header-bar">
+      <div>
+        <div class="week-label" id="week-label"></div>
+        <div class="uploaded-label" id="uploaded-label"></div>
+      </div>
+      <div class="toggle-section">
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="tg-kitchen" onclick="setLens('kitchen')">Kitchen</button>
+          <button class="toggle-btn" id="tg-somm" onclick="setLens('somm')">Somm</button>
+        </div>
+        <div class="toggle-divider"></div>
+        <div class="toggle-group">
+          <button class="toggle-btn" id="tg-revenue" onclick="setView('revenue')">By revenue</button>
+          <button class="toggle-btn active" id="tg-quantity" onclick="setView('quantity')">By quantity</button>
+        </div>
+      </div>
     </div>
-    <span class="divider">or paste the text</span>
-    <textarea id="raw-this" placeholder="Paste the full export text here..."></textarea>
-  </div>
 
-  <div class="paste-card" style="border-style:solid;">
-    <div class="paste-label">Nightly specials counts <span style="font-weight:400;color:var(--text-3);">(optional — overrides / fills gaps in RPI Shift · format: sold/avail, just sold, or 86 · blank = skip)</span></div>
-    <table style="width:100%;border-collapse:collapse;font-size:12px;">
-      <thead>
-        <tr style="color:var(--text-3);text-align:left;">
-          <th style="padding:4px 6px;font-weight:500;">Night</th>
-          <th style="padding:4px 6px;font-weight:500;">Plat du Jour</th>
-          <th style="padding:4px 6px;font-weight:500;width:90px;">PDJ count</th>
-          <th style="padding:4px 6px;font-weight:500;width:90px;">Steak Tartare</th>
-        </tr>
-      </thead>
-      <tbody id="manual-specials-body"></tbody>
-    </table>
-  </div>
+    <div id="uncat-banner"></div>
 
-  <div class="action-row">
-    <button class="btn btn-primary" id="upload-btn" onclick="parseAndUpload()">Parse &amp; upload to chef view</button>
-    <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
-    <span id="status"></span>
+    <div id="kpi-grid" class="kpi-grid"></div>
+
+    <div class="card">
+      <div class="card-title"><span id="ranking-title">Categories ranked by quantity</span></div>
+      <div id="ranking-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span id="heatmap-title">Items ranked within each category</span> <span id="heatmap-hint" class="ct-hint">weekly specials pinned first, remaining categories by rank &middot; click a header to collapse</span></div>
+      <div id="shift-status" style="font-size:11px;margin:-8px 0 12px;color:var(--text-3);"></div>
+      <div id="heatmap"></div>
+    </div>
   </div>
 </div>
 
 <script>
-// ══════════════════════════════════════════════════════════════════════════
-// CONFIG — no secrets in this file. The upload key is entered once in the
-// field above and lives only in this browser's localStorage.
-// ══════════════════════════════════════════════════════════════════════════
 const WORKER_URL = 'https://rpi-pmix-backend.amusementstandards.workers.dev';
 
-// ── PDF reader ──────────────────────────────────────────────────────────────
-// Toast's PDF export sometimes copy-pastes with the spaces stripped out
-// ("Cocktails14$20.00"), which breaks the text parser. Reading the PDF directly
-// sidesteps that: each column (name / qty / price) is a separate positioned run,
-// so we rebuild rows by their on-page coordinates and never depend on copied
-// spacing. Output is the same "Name qty $price" text the paste box expects.
-if (window.pdfjsLib) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-}
+const EXCLUDE_FEES_FROM_TOTALS = false;
+const KIDS_OWN_CATEGORY = true;
 
-async function pdfToExportText(arrayBuffer) {
-  const doc = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) }).promise;
-  const lines = [];
-  for (let p = 1; p <= doc.numPages; p++) {
-    const page = await doc.getPage(p);
-    const tc = await page.getTextContent();
-    // Bucket text runs into rows by their y-coordinate (within a few px).
-    const byY = new Map();
-    for (const it of tc.items) {
-      if (!it.str || !it.str.trim()) continue;
-      const x = it.transform[4], y = Math.round(it.transform[5]);
-      let key = null;
-      for (const k of byY.keys()) { if (Math.abs(k - y) <= 3) { key = k; break; } }
-      if (key === null) { key = y; byY.set(key, []); }
-      byY.get(key).push({ x, str: it.str });
-    }
-    // Top-to-bottom, each row left-to-right by x.
-    for (const y of [...byY.keys()].sort((a, b) => b - a)) {
-      let s = byY.get(y).sort((a, b) => a.x - b.x).map(f => f.str).join(' ').replace(/\s+/g, ' ').trim();
-      // Toast drops the first glyph of each page onto its own run ("B uffalo").
-      s = s.replace(/^([A-Za-z]) (?=[a-z])/, '$1');
-      if (s) lines.push(s);
-    }
-  }
-  return lines.join('\n');
-}
+// Unit price at/above which a by-the-bottle wine line gets the cellar marker in Somm view.
+const CELLAR_MIN = 150;
 
-async function handlePdf(input) {
-  const file = input.files && input.files[0];
-  if (!file) return;
-  if (typeof pdfjsLib === 'undefined') {
-    showStatus('PDF reader didn\'t load — check your connection and refresh, or paste the text instead.', 'error');
-    return;
-  }
-  showStatus(`Reading ${file.name}...`);
-  try {
-    const text = await pdfToExportText(await file.arrayBuffer());
-    const ta = document.getElementById('raw-this');
-    ta.value = text;
-    document.getElementById('card-this').classList.add('has-data');
-    const parsed = parsePaste(text);
-    const ok = parsed.items.length && parsed.dateRange;
-    showStatus(
-      `Loaded ${file.name} — ${parsed.items.length} items` +
-      (parsed.dateRange ? ` · ${parsed.dateRange}` : ' · NO date range found') +
-      (ok ? '. Review below, then upload.' : '. Something looks off — check the text box.'),
-      ok ? 'success' : 'error'
-    );
-  } catch (err) {
-    showStatus(`Couldn't read PDF: ${err.message} — try pasting the text instead.`, 'error');
-  }
-}
-
-// Fixed PDJ schedule — per riverpointeinn.com/menus (updated Oct 2026).
-// Names use Toast spellings so the chef viewer's name matching works
-// without translation. Website names shown in the comments.
-const PDJ_SCHEDULE = {
-  Mon: 'Poulet en Croute',             // Poulet en Croûte — $32
-  Tue: 'Crispy Fish Frites',           // Crispy Fish & Frites — $41
-  Wed: 'French Dip',                   // USDA Prime French Dip — $39
-  Thu: 'Dover Sole',                   // Dover Sole Meunière — $59
-  Fri: 'Bouillabaise Provençal',       // Bouillabaisse Provençale — $49
-  Sat: 'Prime Short Rib Bourgignon',   // Prime Short Rib Bourguignon — $51
-  Sun: 'Lobster Frites',               // Lobster Frites — MP
+/* UPDATED Nov 29: mapped week-of-Nov-23 (Thanksgiving) uncategorized items.
+   - Creamed Spinach + Sub Side Salad → 'sides' (a holiday side dish and a $6
+     side-salad substitution), mirroring the existing garlic spinach override.
+   - Thanksgiving retail wine program — holiday to-go bottles rung on dedicated
+     "Thanksgiving …" buttons, so the ^btl / bin-number wine rules all miss them:
+     Thanksgiving 6 Pk Chenin Blanc (a six-pack — unmistakably off-premise),
+     Thanksgiving BTL Vacqueryas and Thanksgiving BTL Guyon → 'retail', so these
+     to-go bottles stay OUT of the on-premise wine program's glass/bottle split
+     and the cellar numbers. CONFIRM each: if a "Thanksgiving BTL …" was actually
+     a bottle poured/served at the table, move it to 'wine' (and add a
+     WINE_SERVICE_OVERRIDES 'bottle' entry so the Somm split places it).
+   - SERVER JACKET ($20 uniform charge, not menu product) → ITEM_EXCLUDES.
+   - En Chenin Staff Btl ($20 staff bottle, not a guest sale) → caught by the new
+     /\bstaff\s+(btl|bottle)\b/ EXCLUDE_PATTERN, which also catches any future
+     "… Staff Btl" line. isStaffOrComp() misses these because it needs a dash
+     before "staff", which the Toast button names don't have. */
+/* UPDATED Nov 23: new 'retail' category for off-premise bottle sales. The generic
+   "Wine" button (rung at ~$360 ea — that's a retail bottle, not a $45 by-the-glass
+   pour) and RETAIL Pommard both move OUT of Wine and into 'retail', so off-premise
+   sales stop inflating the wine program's by-the-glass pours and the cellar/
+   by-the-bottle numbers. Supersedes the Nov 22 note that folded RETAIL Pommard into
+   Wine. Any future "RETAIL …" line is caught by the new /^retail\b/ rule in
+   categorize(). If the plain "Wine" button is ever used for an actual glass pour,
+   split that ring onto its own button in Toast — this maps the whole button to retail. */
+/* UPDATED Nov 22: mapped week-of-Nov-15 uncategorized items — RETAIL Pommard
+   (retail/off-premise red Burgundy bottle, ~$360 ea — now its own 'retail'
+   category, see Nov 23 note above) and Cranberry Mule (seasonal vodka/ginger-beer
+   mule — a bare "mule" isn't in the cocktail regex, only "moscow mule" is). */
+/* UPDATED Nov 9: mapped week-of-Nov-2 uncategorized item — "Hanger add on", a paid
+   add-on from a private party (an extra hanger-steak course on a party's bill), so
+   it belongs with Private Events & Wine Dinner, not loose in Entrées. */
+/* UPDATED Nov 2: mapped week-of-Oct-26 uncategorized items — Highland & Honey cocktail, White Wine catch-all button, Felix Bigallet China-China amer, Bubbly Toast add-on */
+/* UPDATED Nov 16: mapped week-of-Nov-9 uncategorized items — Jose Cuervo Reserva de la Famiglia + Forthave Marseille (spirits), Halibut, Fondue, Minimum Not Met, Add Fudge, GF Bun. Leo ($3,500) & Dente ($2,638) provisionally to events — CONFIRM each is a private-event bill, not a cellar bottle rung without a BTL:/bin prefix (if a bottle, use 'wine'). */
+const ITEM_OVERRIDES = {
+  // Spirits / aperitifs that Toast filed under Entrées
+  'cocchi americano bianco': 'spirit',
+  'crown royal': 'spirit',
+  "boodle's gin": 'spirit',
+  'boodles gin': 'spirit',
+  'asbury park small batch bourbon': 'spirit',
+  'mr. black': 'spirit',
+  'mr black': 'spirit',
+  'glenmorangie 14': 'spirit',
+  // Irish whiskey — the brand regex below misses it
+  "bushmill's": 'spirit',
+  'bushmills': 'spirit',
+  // Tequila. The generic \btequila\b rule can't see it — the brand name never says what it is.
+  'dos artes blanco': 'spirit',
+  // Bourbon & Japanese whisky recently rung under Entrées
+  'van winkle 12 year': 'spirit',
+  'van winkle 12 year (1.5oz)': 'spirit',
+  'st george spiced pear': 'spirit',
+  'suntory toki': 'spirit',
+  // NA beverage filed under Entrées
+  'leitz na sparkling rose': 'na',
+  // Zero-proof build of the Bloody. Sits above the cocktail rules on purpose:
+  // the bloody mary pattern would otherwise claim it as a full-proof sale.
+  'virgin bloody': 'na',
+  // Week of Aug 24 uncategorized items — now fixed
+  'virgin mary': 'na',
+  'honey deuce': 'cocktail',
+  'crudo': 'rawbar',
+  // Week of Sep 14 uncategorized items — now fixed
+  'boozy grape soda': 'cocktail',  // spiked soda, not an NA "soda"
+  'red wine': 'wine',              // "Red Wine" button — exact-match, so the generic 'wine' override misses it
+  // Week of Sep 21 uncategorized items — now fixed
+  'afterglow': 'cocktail',
+  'harvest g&t': 'cocktail',       // no "gin" in the name, so the spirit rule misses it
+  'hamachi crudo': 'rawbar',
+  'oeuf escossais': 'starter',     // Scotch egg
+  'oeuf ecossais': 'starter',
+  'cotes de nuits': 'wine',        // bottle rung without the BTL: prefix
+  'siete misterios doba yej': 'spirit', // mezcal
+  // Week of Sep 28 uncategorized items (fall menu) — now fixed
+  'shrimp provencal': 'food',      // ~$41 avg — entrée price point
+  'salade d\'automne': 'starter',
+  'salade dautomne': 'starter',
+  'beets & cream': 'starter',
+  'beets and cream': 'starter',
+  'garlic spinach': 'sides',
+  'banana old fashioned': 'cocktail', // "old fashioned" isn't in the cocktail regex
+  'emerlad city': 'cocktail',      // Toast button is misspelled — keep both spellings
+  'emerald city': 'cocktail',
+  'malibu bay breeze': 'cocktail',
+  // Catch-all "Wine" button in Toast — rung at ~$360 ea, so this is a RETAIL
+  // (off-premise) bottle sale, not a $45 by-the-glass pour. Its own 'retail'
+  // category keeps it out of the wine program's glass/bottle numbers. (Nov 23)
+  'wine': 'retail',
+  // Lunch-only item
+  'omelet': 'lunch',
+  // Paid add-ons, not entrées
+  'shaved parm': 'sides',
+  'add extra piece': 'starter',
+  'gluten free bun side plate': 'sides',
+  // Party / event charges
+  'minimum met': 'events',
+  // Service charges, not food
+  'gratuity': 'fees',
+  'penny': 'fees',
+  'plating fee': 'fees',
+  // Week of Oct 5 uncategorized items — now fixed
+  'drouhin marc de bourgogne': 'spirit',   // Burgundy pomace brandy, by the glass
+  'christian drouin poire cidre': 'beer',  // bottled pear cider — "cidre" spelling slips past the cider rule
+  'gluteen free bun': 'sides',             // Toast button is misspelled — keep both spellings
+  'gluten free bun': 'sides',
+  'family reserve - pnw': 'events',        // $1,200 single ring — confirm: event/wine dinner vs. a bottle
+  // Week of Oct 12 uncategorized items — now fixed
+  // Eric Rodez, Ambonnay grower Champagne — rung with no GL:/BTL: prefix, so the wine rules miss them
+  'rodez cuvee des crayeres ambonnay grand cru, nv': 'wine',
+  'rodez rose de maceration ambonnay grand cru, 2018': 'wine',
+  'rodez les buery ambonnay grand cru rose de maceration, 2017': 'wine',
+  'rodez cuvee des crayeres ambonnay grand cru, nv mag 1.5l': 'wine',   // 1.5L magnum
+  'champagne and oysters': 'events',           // ticketed Champagne & Oysters event
+  'champagne and oysters admission': 'events', // paired admission line — switch to 'fees' if you book it as a cover charge
+  'onion soup': 'starter',                     // soupe à l'oignon
+  'apple tart': 'dessert',                     // tarte aux pommes
+  'manuel atcha axta rojo': 'wine',            // $19 red BTG — confirm it's a wine pour, else move to ITEM_EXCLUDES
+  // Week of Oct 19 uncategorized items — now fixed
+  // Les Fruits de Mer caviar service ($195/service). Also now caught by the
+  // broadened \bcaviar\b rule below — the old rule only matched "caviar donut".
+  'caviar service': 'rawbar',
+  // Week of Oct 26 uncategorized items — now fixed
+  'highland & honey': 'cocktail',              // Scotch + honey cocktail — no spirit keyword in the name
+  'white wine': 'wine',                        // "White Wine" catch-all button — exact-match, so the generic 'wine' rules miss it
+  'felix bigallet china-china amer': 'spirit', // Bigallet China-China, a bitter-orange amer/aperitif — "amer" isn't in the spirit regex
+  'bubbly toast': 'events',                    // $10 flat Champagne toast add-on — confirm: event line vs. a sparkling BTG pour (move to 'wine' if it's a pour)
+  // Week of Nov 2 uncategorized item — now fixed
+  'hanger add on': 'events',                   // paid add-on from a private party (extra hanger-steak course on a party's bill) — not a loose entrée
+  // Week of Nov 9 uncategorized items — now fixed
+  'jose cuervo reserva de la famiglia': 'spirit', // tequila — brand name only, so the \btequila\b rule misses it
+  'forthave marseille': 'spirit',              // Forthave "Marseille" bitter aperitif/amer — no spirit keyword in the name
+  'halibut': 'food',                           // ~$44 avg entrée — halibut isn't in the food regex
+  'fondue': 'starter',                         // shared cheese fondue — switch to 'food' if it's rung as a main
+  'minimum not met': 'events',                 // private-party minimum shortfall — mirrors 'minimum met'
+  'add fudge': 'dessert',                      // $2 paid dessert add-on (a real sale, not a $0 modifier)
+  'gf bun': 'sides',                           // gluten-free bun — new abbrev of the existing 'gluten free bun'
+  'spicy cashew': 'sides',                     // $3 bar snack
+  'leo': 'events',                             // $3,500 single ring — CONFIRM: private event vs a cellar bottle (use 'wine' if a bottle)
+  'dente': 'events',                           // $2,638 single ring — CONFIRM: private event vs a cellar bottle (use 'wine' if a bottle)
+  // Week of Nov 15 uncategorized items — now fixed
+  'retail pommard': 'retail',                  // retail/off-premise Pommard bottle (~$360 ea) — red Burgundy sold to-go. Its own 'retail' category, not Wine, so it stays out of the cellar/by-the-bottle numbers. Also caught by the /^retail\b/ rule below. (Nov 23)
+  'cranberry mule': 'cocktail',                // seasonal cranberry mule (~$20) — a bare "mule" isn't in the cocktail regex; only "moscow mule" is
+  // Week of Nov 23 (Thanksgiving) uncategorized items — now fixed (Nov 29)
+  'creamed spinach': 'sides',                  // holiday side dish — mirrors garlic spinach
+  'sub side salad': 'sides',                   // $6 side-salad substitution, not a starter salad
+  // Thanksgiving retail wine program — holiday to-go bottles rung on dedicated
+  // "Thanksgiving …" buttons (so ^btl / bin-number rules all miss them). Own
+  // 'retail' category keeps them out of the on-premise wine numbers.
+  // CONFIRM: if any was actually a bottle poured/served at the table, move it to
+  // 'wine' (and add a WINE_SERVICE_OVERRIDES 'bottle' entry).
+  'thanksgiving 6 pk chenin blanc': 'retail',  // six-pack — unmistakably off-premise
+  'thanksgiving btl vacqueryas': 'retail',     // Vacqueyras to-go bottle (Toast button misspells it)
+  'thanksgiving btl guyon': 'retail',          // Domaine Guyon to-go bottle
 };
-const WEEK_DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 
-// Nightly specials tracked in their own columns (every night). Dover Sole is
-// Thursday-only now, so it's counted in the PDJ column. If a nightly special
-// ever becomes a night's PDJ, its cell shows "= PDJ" so it isn't entered twice.
-const NIGHTLY_SPECIALS = [
-  { key: 'tt', name: 'Steak Tartare', placeholder: 'e.g. 5/7' },
+/* UPDATED Oct 5: Fondue Add-ons ($0 modifier ring) excluded */
+const ITEM_EXCLUDES = new Set([
+  'no make',
+  'do not make',
+  'fondue add-ons',
+  'fondue add ons',
+  'server jacket',                 // $20 uniform charge, not menu product (Nov 29)
+]);
+const EXCLUDE_PATTERNS = [
+  /\bseat\s*\d+\b/,                 // "Tartar Sauce Seat 4" — seat note, not a sale
+  /^no make\b|^don'?t make\b/,
+  // Staff bottle purchases — "En Chenin Staff Btl" and any future "… Staff Btl/
+  // Bottle" line. Not a guest sale. isStaffOrComp() needs a dash before "staff",
+  // which these Toast button names don't have. (Nov 29)
+  /\bstaff\s+(btl|bottle)s?\b/,
+  // Toast menu-hierarchy subtotal rows — the bin-range roll-ups like "200's",
+  // "1000's", "90-100's" and "B000's - Blacksmith" (the B-series / "Blacksmith"
+  // cellar group). They just repeat their child bottles' totals, so counting one
+  // double-counts the real bottle, which sits on the next line (here,
+  // "B490: … Confuron … 2019" at $500). Normally stripped upstream by the worker;
+  // this catches any that leak through because of an annotated name. (Nov 23)
+  /^(\d{1,4}(-\d{1,4})?|b\d{1,4})'s\b/i,
+];
+function isExcludedRow(name) {
+  const n = normName(name);
+  if (ITEM_EXCLUDES.has(n)) return true;
+  return EXCLUDE_PATTERNS.some(re => re.test(n));
+}
+
+// Plats du jour — riverpointeinn.com/menus, updated Oct 2026.
+// Keys are canonSpecial() names; pdjNight() also matches longer Toast names
+// ("Dover Sole Meuniere", "USDA Prime French Dip") that contain a key.
+const PDJ_NIGHT_BY_DISH = {
+  'poulet en croute': 'Mon',
+  'crispy fish frites': 'Tue',
+  'french dip': 'Wed',
+  'dover sole': 'Thu',
+  'bouillabaise provencal': 'Fri',
+  'prime short rib bourgignon': 'Sat',
+  'lobster frites': 'Sun',
+};
+function pdjNight(name) {
+  const k = canonSpecial(name);
+  if (PDJ_NIGHT_BY_DISH[k]) return PDJ_NIGHT_BY_DISH[k];
+  const hit = Object.keys(PDJ_NIGHT_BY_DISH).find(d => k.includes(d));
+  return hit ? PDJ_NIGHT_BY_DISH[hit] : null;
+}
+const WD_LONG = { Mon:'Monday', Tue:'Tuesday', Wed:'Wednesday', Thu:'Thursday', Fri:'Friday', Sat:'Saturday', Sun:'Sunday' };
+
+const CAT_COLORS = {
+  cocktail:'#2150a0', wine:'#5c2d6e', food:'#c0452a',
+  starter:'#2a5f3c', rawbar:'#155e75', dessert:'#b8942a', spirit:'#4a7a8a',
+  beer:'#7a5c2a', coffee:'#6b4e3d', na:'#888780',
+  events:'#7a3060', pdj:'#0f766e', tartare:'#8f2d44', lunch:'#556677', sides:'#9c6644',
+  kids:'#a0522d', fees:'#6b6b67', uncat:'#8a6d1a', dessertwine:'#9a6a24',
+  retail:'#9c5a8c',
+};
+const CAT_LABELS = {
+  cocktail:'Cocktails & martinis', wine:'Wine (glass & bottle)', food:'Entrées',
+  starter:'Starters', rawbar:'Raw bar (Les Fruits de Mer)', dessert:'Desserts', spirit:'Spirits',
+  beer:'Beer', coffee:'Coffee & tea', na:'NA beverages',
+  events:'Private Events & Wine Dinner', pdj:'Weekly specials (Plats du Jour)', tartare:'Steak Tartare (nightly)', lunch:'Lunch only items', sides:'Sides',
+  kids:'Kids menu', fees:'Fees & service charges', uncat:'Uncategorized — needs mapping',
+  dessertwine:'Dessert & fortified wine',
+  retail:'Retail (off-premise bottles)',
+};
+
+// View state: lens (kitchen|somm) is orthogonal to metric (revenue|quantity).
+let currentLens = 'kitchen';
+(function () {
+  try {
+    const v = (new URLSearchParams(location.search).get('view') || '').toLowerCase();
+    if (v === 'somm' || v === 'wine' || v === 'sommelier') currentLens = 'somm';
+  } catch (e) {}
+})();
+
+function getToken() { return sessionStorage.getItem('rpi_chef_token') || ''; }
+
+async function authenticate() {
+  const pwd = document.getElementById('password-input').value;
+  if (!pwd) { showLoginError('Enter password'); return; }
+  const btn = document.querySelector('.login-card button');
+  btn.disabled = true; btn.textContent = 'Checking...';
+  try {
+    const resp = await fetch(`${WORKER_URL}/auth`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: pwd })
+    });
+    const data = await resp.json();
+    if (!resp.ok) { showLoginError(data.error || 'Login failed'); return; }
+    sessionStorage.setItem('rpi_chef_token', data.token);
+    document.getElementById('password-input').value = '';
+    showMainContent();
+  } catch (err) {
+    showLoginError('Could not reach server — check your connection');
+  } finally {
+    btn.disabled = false; btn.textContent = 'View this week';
+  }
+}
+
+function showLoginError(msg) {
+  document.getElementById('login-error').textContent = msg;
+  setTimeout(() => { document.getElementById('login-error').textContent = ''; }, 4000);
+}
+
+function logout() {
+  sessionStorage.removeItem('rpi_chef_token');
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('main-content').classList.remove('authed');
+  document.getElementById('dashboard').classList.remove('active');
+  document.getElementById('password-input').value = '';
+}
+
+function showMainContent() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('main-content').classList.add('authed');
+  syncToggleButtons();
+  loadData();
+}
+
+document.getElementById('password-input').addEventListener('keypress', e => {
+  if (e.key === 'Enter') authenticate();
+});
+window.addEventListener('load', () => {
+  if (getToken()) showMainContent();
+});
+
+function normName(name) {
+  return String(name || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[‘’ʼ]/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function categorize(name) {
+  const n = normName(name);
+
+  // 0) Manual overrides always win.
+  if (ITEM_OVERRIDES[n]) return ITEM_OVERRIDES[n];
+
+  // 1) Fees and non-product charges — never food revenue.
+  if (/\b(plating fee|corkage|cake fee|cakeage|split (plate|charge)|service charge|delivery fee|setup fee|room fee)\b/.test(n)) return 'fees';
+
+  // 1b) Retail / off-premise bottle sales — their own line, kept out of the
+  //     on-premise wine program. Catches "RETAIL Pommard" and any future
+  //     "RETAIL …" line. Runs before the wine rules so a retail bottle never
+  //     lands in Wine. (The generic "Wine" button and "retail pommard" are also
+  //     pinned to 'retail' by exact override above.)
+  if (/^retail\b/.test(n)) return 'retail';
+
+  // 2) Nightly / weekly specials.
+  if (/plat[e]?\s*d[eu]\s*jour|\bd[eu]\s*jour\b|^pdj\b/.test(n)) return 'pdj';
+  if (/poulet en croute|poulet en cro|oysters? rockefeller|french dip|crispy fish\s*(&\s*)?frites|bouillabais|prime short rib|short rib bourg|lobster frites|dover sole/.test(n)) return 'pdj';
+  if (/^wd\s|wine dinner/.test(n)) return 'events';
+  if (/^p\s*\.|private event adult|private event child|event decor|grazing table|beer.*wine.*spritz|beverage package|\bpackage\b/.test(n)) return 'events';
+  if (/steak tartare/.test(n)) return 'tartare';
+
+  // 3) Daypart / sides. Omelet spelling is loose on purpose
+  if (/omelet(te)?s?|eggs benedict|pan bagnat|chicken salad sandwich|salmon burger|crispy fish sandwich|^parfait$|lunch oyster/.test(n)) return 'lunch';
+  if (/glut[e]+n free bun|pommes frites|pommes duchess|haricot vert|peppers carmen|corn & lardons|corn.*lardons|^side\s|side donuts/.test(n)) return 'sides';
+
+  // 4) Cocktails.
+  if (/espresso martini|afterglow|harvest g\s*&\s*t|salt air|filthy|metropolitan|jockey club|river pointe|the rpi|grasshopper|in fashion|saint joe|lychee|can't elope|pep in your|bee sting|negroni|strawberry fields|colada|hh:|martini happy hour|ancho problem|rhubarb|rhu-barbara/.test(n)) return 'cocktail';
+  if (/aperol spritz|hugo spritz|french 75|paper plane|mimosa|bloody mary|lemon drop|mojito|moscow mule|vesper|garden state|cavaillon|berry spritz|cocogroni|sangria/.test(n)) return 'cocktail';
+  if (/na almost|na pear|na espresso|na summer/.test(n)) return 'cocktail';
+
+  // 5) NA wine / NA beer / zero-proof bottles
+  if (/^na\s|\bna\s+(sparkling|wine|rose|red|white|brut|beer)\b|non[- ]?alcoholic|zero proof|\bleitz\b|\bgruvi\b|\blyre'?s\b|\bseedlip\b|\bghia\b|\bfre\b/.test(n)) return 'na';
+
+  // 5b) Bottled water. Rung as "BTL" like wine bottles, so it MUST be caught
+  //     before the ^btl wine rule below — otherwise Still/Sparkling Water lands in Wine.
+  if (/still water|sparkling water|bottled water/.test(n)) return 'na';
+
+  // 5c) Dessert & fortified wine — its own category for the dessert-wine card
+  //     (Sauternes, Banyuls, Madeira, Port). MUST run before the wine and spirit
+  //     rules so Madeira doesn't fall into 'wine' and Port/Tawny into 'spirit'.
+  if (/sauternes|suduiraut|d[']?yquem|\bbanyuls\b|\bmaury\b/.test(n)) return 'dessertwine';
+  if (/\bmadeira\b|\bmalmsey\b|\bsercial\b|\bboal\b|\bbual\b|\bverdelho\b|d'oliveiras|rare wine co|historic series/.test(n)) return 'dessertwine';
+  if (/\bport\b|\bporto\b|\btawny\b|taylor fladgate|dow'?s|graham'?s|ruby port|\blbv\b/.test(n)) return 'dessertwine';
+  // Sherry sits in the cellar's "Fortified & Dessert Wine" section but is NOT on
+  // the dessert card. Uncomment to fold it in here instead of leaving it in 'wine':
+  // if (/\bsherry\b|oloroso|amontillado|\bfino\b|manzanilla|pedro ximenez|\bpx\b|palo cortado|el maestro sierra/.test(n)) return 'dessertwine';
+
+  // 6) Wine.
+  // FIX: Added ^btl:|^btl\s to catch all "BTL:" bottle entries from Toast
+  if (/d[']?yquem|latour pauillac|somm selection/.test(n)) return 'wine';
+  if (/^gl:|^gl\s|^btl:|^btl\s|cremant|brut ros|moet|drappier|folle blanche|albarino|ladoucette|drouhin.*secondes|pouilly|peyrassol|moulin.*vent|cotes du rh|guyon 2022|routestock|route stock|chappellet mountain|haut l'artigue|haut-l|pazo das bruxas|gros plant|jean aubron|saint-cyrgues|costieres/.test(n)) return 'wine';
+  if (/wine by the bottle|btg bottle|sancerre|meursault|chablis|puligny|cabernet sauv|pride mountain|ridge.*lytton|kistler|o'shaugh|aubert.*carneros|turley|ducru|chauvin 2019|smith haut lafitte|leon beyer|melville|chevillon|cathiard|camus-bruchon|agrapart|sulauze|domaine pierre martin|francois de la roche|lauverjat|manarine|lafarge|domaine guyon|drouhin.*cotes de beaune|joseph drouhin|o'shaughnessy|maitre de chai|le petit ducru|le petite smith|pessac|picpoul|lieu dit|fess parker|daniel rion|petitot|hautes co|phileandre|lynch bages|cantenac|sociando|solitude|la rame|saint cyr|morgon|giacometti|patrimonio|arnot-roberts|fullerton|jk carriere|hundred acre|screaming eagle|lavieille|isabelle garrault|julie et patrick/.test(n)) return 'wine';
+  if (/cotes? de nuits|nuits[- ]saint[- ]georges|gevrey|vosne|chambolle|\bsherry\b|\bmadeira\b|oloroso|amontillado|fino\b/.test(n)) return 'wine';
+  if (/^\d{3,4}[:\s]|^b\d{2,4}\b|^2\d{3}[:\s]/.test(n)) return 'wine';
+
+  // 7) Spirits
+  if (/\b(vodka|belvedere|grey goose|ketel one|tito's|tito\b|hendrick|beefeater|bombay sapphire|botanist|fords gin|plymouth gin|tanqueray|absolut|monkey 47|asbury park gin|wodka|boodle)\b/.test(n)) return 'spirit';
+  if (/\bcasamigos|don julio|fortaleza|lalo\b|pueblo viejo|casa dragones|del maguey|clase azul|g4 blanco|g4 reposado|g4 anejo|tanteo|\bcodigo\b/.test(n)) return 'spirit';
+  if (/\bangels envy|blanton|buffalo trace|bulleit|bushmill|dewars|high west|jack daniel|jameson|johnnie walker|laguavulin|lagavulin|macallan|maker's mark|michter|oban 14|sazerac rye|whistlepig|widow jane|woodford reserve|basil hayden|four roses|penelope|glenlivet|glenmorangie|glenfiddich|old rip van winkle|crown royal|knob creek|elijah craig|eagle rare|weller|wild turkey|jim beam|rittenhouse|redbreast|hibiki|nikka|ardbeg|talisker|balvenie|springbank/.test(n)) return 'spirit';
+  if (/chartreuse|\bcognac\b|pierre ferrand|grand marnier|fernet|lazzaroni|molinari sambuca|nonino amaro|averna amaro|limoncello|bailey|campari|taylor fladgate|\bport\b|braulio|frangelico|\brum\b|havana|havanna|captain morgan|ron zacapa|bacardi|st\. agrestis|varnelli|hennessy|remy martin|courvoisier|cointreau|chambord|disaronno|drambuie|kahlua|mr\.? black/.test(n)) return 'spirit';
+  if (/siete misterios|doba[- ]yej|montelobos|ilegal mezcal|\bcocchi\b|\blillet\b|\bdubonnet\b|punt e mes|carpano|\bdolin\b|\bsuze\b|\bcynar\b|montenegro|meletti|cardamaro|\bbyrrh\b|\bamericano bianco\b/.test(n)) return 'spirit';
+  if (/\b(bourbon|whiskey|whisky|scotch|single malt|gin|tequila|mezcal|armagnac|grappa|liqueur|amaro|amaretto|aperitif|vermouth|sambuca|absinthe|calvados|eau de vie|marc de bourgogne)\b/.test(n)) return 'spirit';
+
+  // 8) Coffee / NA / beer.
+  if (/\bespresso\b|\bcappuccino\b|\bmacchiato\b|\bcoffee\b|peppermint tea|chamomile tea|earl gr[ae]y|green tea|black tea/.test(n)) return 'coffee';
+  if (/btl.*still water|btl.*sparkling water|\bcoke\b|diet coke|sprite|ginger ale|club soda|ginger beer|\btonic\b|shirley temple|lemonade|iced tea|apple juice|arnold palmer|pineapple juice|cranberry juice|fresh oj|milk/.test(n)) return 'na';
+  if (/beer done|vliet|birdsmouth|kronenbourg|other half|grimm|athletic brewing/.test(n)) return 'beer';
+  if (n === 'lunch') return 'beer';
+  if (/\b(ipa|lager|pilsner|pale ale|amber ale|stout|porter|hefeweizen|saison|cider|cidre|draft|draught)\b/.test(n)) return 'beer';
+
+  // 9) Kids.
+  if (KIDS_OWN_CATEGORY && /^kids?\b|kids cheeseburger|kids tenders|chicken fingers/.test(n)) return 'kids';
+
+  // 10) Food.
+  if (/wagyu|waygu|ratatouille|paillard|moules frites|lasagna|au poivre|pork chop|steak frites|roast chicken for|ny strip|new york strip|porterhouse|salmon\b|saumon|medaillons|branzino|red snapper|snapper|kids tenders|kids cheeseburger|chicken fingers/.test(n)) return 'food';
+  if (/1\s*\/\s*2\s*(dozen|dzn)|half\s*dozen|1\/2\s*dozen/.test(n)) return 'rawbar';
+  // \bcaviar\b catches "Caviar Service", "Caviar Donut", "Ossetra Caviar", etc.
+  // (was caviar.*donut — only matched a caviar donut, so "Caviar Service" fell through to uncat).
+  if (/crudo tasting|\bcrudo\b|hamachi|shrimp cocktail|tuna tartare|ceviche|fluke|\bcaviar\b|dune fox|sloop point|salty rose|laughing gull|little darling|violet sky|swan point|sugar shack|barnegat/.test(n)) return 'rawbar';
+  if (/bread service|scotch egg|\boeuf\b|little gem|garden salad|asparagus mimosa|escargots|^jambon|sardine toast|crepe aux|berries.*cream|salad de tomates|eggplant|peaches/.test(n)) return 'starter';
+  if (/carrot.*cake|meringue cake|chocolate cake|cheesecake|raspberry tart|creme brulee|banana split|brownie sundae|banana chip ice|brown butter ice|chocolate ice|strawberry ice|vanilla ice|mint ice|\bsorbet\b|\bgelato\b|fromage/.test(n)) return 'dessert';
+  if (/custom cake|fet d'or/.test(n)) return 'food';
+
+  // 11) Fallback.
+  return 'uncat';
+}
+
+// Wine service overrides — glass vs. bottle for wine lines that carry no
+// GL:/BTL: prefix and no bin number, so wineService() can't otherwise place
+// them and they fall into "service unspecified". Keyed by normName(), mirrors
+// ITEM_OVERRIDES. Verified against the 2026 cellar list + dessert-by-the-glass
+// menu (Nov 3). NB: D'Oliveiras Madeira now routes to 'dessertwine' in
+// categorize(), so it never reaches wineService() — no entry needed here.
+// NB (Nov 23): the generic "Wine" button and "retail pommard" now route to the
+// 'retail' category, not 'wine', so they never reach wineService() either —
+// their old entries here were removed.
+const WINE_SERVICE_OVERRIDES = {
+  // Sancerre: $110 ea = the list's bottle price (BTG is $23).
+  'gerad fiou silex sancerre 2025': 'bottle',
+  'gerard fiou silex sancerre 2025': 'bottle',
+  'gerard fiou terroir silex sancerre 2025': 'bottle',
+  // $45 rings sit below EVERY bottle price on the list ($48+) and inside the
+  // by-the-glass range — so they read as pours, not bottles.
+  'maison drouhin petit secondes chardonnay 2020': 'glass', // list BTG is $18 — $45 ring is a Coravin/premium pour or a mis-key, worth checking in Toast
+  'white wine': 'glass',  // "White Wine" catch-all button — reads as a premium glass pour ($45)
+  // Generic "BTG Bottles" button — full bottles of the by-the-glass-list wines
+  // (the house/BTG program wines, which are also offered by the bottle), rung on
+  // one catch-all button instead of the named SKU. Real guest bottle sales, but
+  // kept in their own 'btg' bucket so they stay separate from the deep cellar.
+  'btg bottle': 'btg',
+  'btg bottles': 'btg',
+};
+
+// The by-the-glass program, from riverpointeinn.com/menus (Nov 2026). These are
+// the wines the generic "BTG Bottles" button sells by the bottle. Reference only:
+// the catch-all button can't tell us WHICH of these each ring was, so the BTG
+// section can't be itemized until each wine gets its own BTL: button in Toast.
+const BTG_LIST = [
+  // Sparkling
+  'Pierre Sparr Crémant d\'Alsace',
+  'Clotilde Davenne Crémant de Bourgogne Rosé NV',
+  'Champagne Drappier Carte d\'Or',
+  'Moët & Chandon Impérial Brut NV',
+  'Moët & Chandon Impérial Brut Rosé NV',
+  // White
+  'Moulin de Gassac Picpoul de Pinet 2025',
+  'Foucher Lebrun Le Mont Sancerre 2025',
+  'Domaine Drouhin Petit Secondes Chardonnay 2020',
+  'Jean-Marc Brocard Sainte-Claire Chablis 2025',
+  // Rosé
+  'Peyrassol La Croix Rosé 2025',
+  // Red
+  'Domaine du Mortier Brain de Folie 2025',
+  'Domaine Font Sarade Les Hauts de la Ponche Vacqueyras 2024',
+  'Domaine Antonin Guyon Les Dames de Vergey Hautes-Côtes de Nuits 2022',
+  'Maison Drouhin Petit Secondes 2023',
+  'Château Haut l\'Artigue Pessac Léognan 2022',
+  'RouteStock Cabernet Sauvignon 2024',
+  'Chappellet Mountain Cuvée 2023',
+  'Ridge Vineyards Lytton Springs Petite Sirah 2021',
 ];
 
-function isPdjNight(day, specialName) {
-  return PDJ_SCHEDULE[day].toLowerCase() === specialName.toLowerCase();
+// Somm view: split a wine line into by-the-glass vs by-the-bottle service.
+// Returns 'glass', 'bottle', 'btg' (full bottles of the by-the-glass-list wines,
+// rung on the generic "BTG Bottles" button — broken out from the deep cellar),
+// or 'unknown' (lines with no GL:/BTL: prefix and no bin number — surfaced in
+// their own section so they can be fixed in Toast).
+function wineService(name) {
+  const n = normName(name);
+  if (WINE_SERVICE_OVERRIDES[n]) return WINE_SERVICE_OVERRIDES[n];
+  if (/^gl:|^gl\s/.test(n)) return 'glass';
+  if (/^btl:|^btl\s/.test(n)) return 'bottle';
+  if (/\bmag\b|magnum|1\.5\s*l|\b3l\b|jeroboam|double magnum/.test(n)) return 'bottle';
+  if (/^\d{3,4}[:\s]|^b\d{2,4}\b|^2\d{3}[:\s]/.test(n)) return 'bottle';
+  return 'unknown';
 }
 
-window.addEventListener('load', () => {
-  const tb = document.getElementById('manual-specials-body');
-  if (!tb) return;
-  tb.innerHTML = WEEK_DAYS.map(d => {
-    const specialCells = NIGHTLY_SPECIALS.map(s => isPdjNight(d, s.name)
-      ? `<td style="padding:4px 6px;"><span class="spec-na">= PDJ</span></td>`
-      : `<td style="padding:4px 6px;"><input id="ms-${d}-${s.key}" class="spec-input" placeholder="${s.placeholder}"></td>`
-    ).join('');
-    return `
-    <tr>
-      <td style="padding:4px 6px;font-weight:600;color:var(--text-2);">${d}</td>
-      <td style="padding:4px 6px;color:var(--text-2);">${PDJ_SCHEDULE[d]}</td>
-      <td style="padding:4px 6px;"><input id="ms-${d}-pdj" class="spec-input" placeholder="e.g. 13/20"></td>
-      ${specialCells}
-    </tr>`;
-  }).join('');
-});
-
-// "13/20" -> sold 13 avail 20 · "13" -> sold 13 · "86" -> 86 · blank -> null
-function parseSpecEntry(str) {
-  const s = (str || '').trim();
-  if (!s) return null;
-  if (/^86$/i.test(s)) return { sold: null, avail: null, x: true };
-  const m = s.match(/^(\d+)\s*\/\s*(\d+)$/);
-  if (m) return { sold: m[1], avail: m[2], x: false };
-  const n = s.match(/^(\d+)$/);
-  if (n) return { sold: n[1], avail: null, x: false };
-  return null;   // unparseable — skip rather than upload garbage
-}
-
-function collectManualSpecials() {
-  const out = [];
-  WEEK_DAYS.forEach(d => {
-    const pdjEl = document.getElementById('ms-' + d + '-pdj');
-    const pdj = parseSpecEntry(pdjEl && pdjEl.value);
-    if (pdj) out.push({ d, name: PDJ_SCHEDULE[d], sold: pdj.sold, avail: pdj.avail, x: pdj.x });
-
-    NIGHTLY_SPECIALS.forEach(s => {
-      if (isPdjNight(d, s.name)) return;   // already captured as the PDJ
-      const el = document.getElementById('ms-' + d + '-' + s.key);
-      const v = parseSpecEntry(el && el.value);
-      if (v) out.push({ d, name: s.name, sold: v.sold, avail: v.avail, x: v.x });
-    });
-  });
-  return out;
-}
-
-function getApiKey() { return (localStorage.getItem('rpi_upload_key') || '').trim(); }
-window.addEventListener('load', () => {
-  const saved = localStorage.getItem('rpi_upload_key');
-  if (saved) document.getElementById('upload-key').value = saved;
-});
-
-// ── Toast parser (same logic as weekly-pmix.html) ──────────────────────────
-const SKIP_NAMES = new Set([
-  'drinks','dinner','lunch','na beverage','wine by the glass','wine by the bottle',
-  'house cocktails & martinis','cocktails','martini happy hour','vodka & gin',
-  'tequila & mezcal','whiskey','aperitifs, cognac, brandy, cordials',
-  'dessert wines & fortified wine','beer','coffee & tea','raw bar & starters',
-  'entrees & sides','dessert','add on\'s','private events','hors d\'oeuvres',
-  'open items','gift card','total','location(s)','product mix','retail',
-  'takeout','take out','take-out','to go','togo','online ordering','brunch',
-  'delivery','catering','entrees','entrées','sides','sandwiches','specials',
-  'appetizers','appetizer','petit déjeuner','petit dejeuner','beverages','desserts',
-]);
-const GIFT_CARD_RE = /^gift\s*card|^add value\s*\(\$\)|^gift\s*card\s*\d/i;
-
-function isSkipRow(name, price) {
-  const n = name.toLowerCase().trim();
-  if (n === 'lunch' && typeof price === 'number' && price > 0 && price <= 15) return false;
-  if (SKIP_NAMES.has(n)) return true;
-  if (GIFT_CARD_RE.test(n)) return true;
-  if (/^\d[\d\-'s]*\s*(-\s*.+)?$/.test(n)) return true;
-  if (/^location/i.test(n)) return true;
-  if (/^total\b/i.test(n)) return true;
-  if (/^menu\b|^menus?\s+item|^qty sold|^avg price|^item cogs/i.test(n)) return true;
-  if (/questions or feedback|data delay|near real-time/i.test(n)) return true;
-  if (/^case\s+|^6\s*pack\s+/i.test(n)) return true;
+function isMiscRow(name) {
+  const n = name.trim();
+  if (/^open\s*(food|drink)|open item|^tip$|don'?t make/i.test(n)) return true;
+  if (/^(appetizers?|entrees?|entrées?|sides|sandwiches|specials|desserts?|hors d'?oeuvres|petit d[ée]jeuner|beverages?)$/i.test(n)) return true;
   return false;
 }
 
-function aggregateItems(items) {
-  const map = new Map();
-  const out = [];
-  items.forEach(i => {
-    const key = i.name.toLowerCase().replace(/^hh:\s*/, '').replace(/\s+/g, ' ').trim();
-    if (map.has(key)) {
-      const ex = map.get(key);
-      const rev = ex.qty * ex.price + i.qty * i.price;
-      ex.qty += i.qty;
-      ex.price = ex.qty > 0 ? rev / ex.qty : 0;
-      if (/^hh:/i.test(ex.name) && !/^hh:/i.test(i.name)) ex.name = i.name;
-    } else {
-      const copy = { ...i };
-      map.set(key, copy);
-      out.push(copy);
-    }
-  });
-  return out;
+function isStaffOrComp(name) {
+  return /[-–]\s*(staff|comp|void|comped|employee|mgr|manager)/i.test(name);
 }
 
-function parsePaste(raw) {
-  const lines = raw.split('\n').map(l => l.replace(/[   ]/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean);
-  const items = [];
-  let dateRange = '';
-  // Grab everything after "Date range" up to (and including) the first 4-digit
-  // year. Handles Toast's "Nov 30 – Dec 6, 2026" (year printed only once, en-dash)
-  // as well as the year-after-both-dates and MM/DD/YYYY formats.
-  const dateMatch = raw.match(/Date range\s+(.+?\d{4})/i);
-  if (dateMatch) dateRange = dateMatch[1].trim();
+const sumRev = arr => (arr||[]).reduce((s,i)=>s+i.qty*i.price, 0);
+const sumQty = arr => (arr||[]).reduce((s,i)=>s+i.qty, 0);
+const fmt = n => n.toLocaleString('en-US', { style:'currency', currency:'USD', maximumFractionDigits:0 });
 
-  for (const line of lines) {
-    // "Open items" is the last section of the export — open tabs, comps,
-    // gift-card top-ups, party deposits, gratuities, and arbitrary open-check
-    // names (plus the scrambled one-value-per-line page-tail that PDF copies
-    // leave behind). None of it is product mix, so stop reading here.
-    if (/^open items\b/i.test(line)) break;
-
-    const m = line.match(/^(.+?)\s+([\d,.]+)\s+\$([\d,.]+)(?:\s+\$([\d,.]+))?\s*$/);
-    if (!m) continue;
-    const name = m[1].trim();
-    const qty = parseFloat(m[2].replace(/,/g, ''));
-    let price = parseFloat(m[3].replace(/,/g, ''));
-    const netSales = m[4] !== undefined ? parseFloat(m[4].replace(/,/g, '')) : null;
-    if (netSales !== null && !isNaN(netSales) && qty > 0) price = netSales / qty;
-    if (isNaN(qty) || qty <= 0 || isNaN(price) || price < 0 || name.length < 2) continue;
-    if (isSkipRow(name, price)) continue;
-    items.push({ name, qty, price });
-  }
-  return { items: aggregateItems(items), dateRange };
+function niceCeil(v) {
+  if (!v || v <= 0) return 1;
+  const exp = Math.floor(Math.log10(v));
+  const base = Math.pow(10, exp);
+  const frac = v / base;
+  const nice = frac <= 1 ? 1 : frac <= 2 ? 2 : frac <= 2.5 ? 2.5 : frac <= 5 ? 5 : 10;
+  return nice * base;
 }
 
-function showStatus(msg, cls) {
-  const el = document.getElementById('status');
-  el.textContent = msg;
-  el.className = cls || '';
+function axisLabel(v, money) {
+  let s;
+  if (v >= 1000) s = (v / 1000).toFixed(v % 1000 ? 1 : 0) + 'k';
+  else s = String(Math.round(v));
+  return money ? '$' + s : s;
 }
 
-async function parseAndUpload() {
-  if (!getApiKey()) { showStatus('Enter the upload key first.', 'error'); return; }
-  const rawThis = document.getElementById('raw-this').value.trim();
-  if (!rawThis) { showStatus('Paste this week\'s data first.', 'error'); return; }
+let currentData = null;
+let currentView = 'quantity';
 
-  const parsed = parsePaste(rawThis);
-  if (!parsed.items.length) {
-    showStatus('Could not parse items — make sure the full export is pasted.', 'error');
-    return;
-  }
-  if (!parsed.dateRange) {
-    showStatus('No "Date range" line found in the paste — include the export header so week rotation works.', 'error');
-    return;
-  }
-  document.getElementById('card-this').classList.add('has-data');
-
-  const manualSpecials = collectManualSpecials();
-  const btn = document.getElementById('upload-btn');
-  btn.disabled = true;
-  btn.textContent = 'Uploading...';
-  showStatus(`Parsed ${parsed.items.length} items — uploading...`);
+async function loadData() {
+  const loading = document.getElementById('loading');
+  const errBox = document.getElementById('error-box');
+  loading.style.display = 'block';
+  errBox.style.display = 'none';
+  document.getElementById('dashboard').classList.remove('active');
 
   try {
-    const resp = await fetch(`${WORKER_URL}/upload`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${getApiKey()}`
-      },
-      body: JSON.stringify({
-        items: parsed.items,
-        dateRange: parsed.dateRange,
-        manualSpecials
-      })
+    const resp = await fetch(`${WORKER_URL}/latest`, {
+      headers: { 'Authorization': `Bearer ${getToken()}` }
     });
-    const result = await resp.json();
-    if (!resp.ok) throw new Error(result.error || `Server error ${resp.status}`);
-    const mCount = manualSpecials.length;
-    showStatus(`✓ ${result.message}` + (mCount ? ` · ${mCount} manual specials entries` : '') + ` — chef view is live.`, 'success');
+    if (resp.status === 401) {
+      logout();
+      showLoginError('Session expired — log in again');
+      return;
+    }
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.error || `Server error ${resp.status}`);
+    }
+    currentData = await resp.json();
+    loading.style.display = 'none';
+    renderDashboard();
+    loadShiftSpecials();
   } catch (err) {
-    showStatus(`Error: ${err.message}`, 'error');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Parse & upload to chef view';
+    loading.style.display = 'none';
+    errBox.style.display = 'block';
+    errBox.innerHTML = `<p>Couldn't load this week's data: ${err.message}</p>
+      <p class="small">If this keeps happening, let Adam know.</p>
+      <button class="retry-btn" onclick="loadData()">Try again</button>`;
   }
 }
 
-function clearAll() {
-  document.getElementById('raw-this').value = '';
-  const pf = document.getElementById('pdf-file'); if (pf) pf.value = '';
-  document.getElementById('card-this').classList.remove('has-data');
-  document.querySelectorAll('#manual-specials-body input').forEach(i => { i.value = ''; });
-  showStatus('');
+function canonSpecial(name) {
+  return String(name||'').toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/\busda prime\b/g, '')
+    .replace(/provencale?/g, 'provencal')
+    .replace(/bourguignon/g, 'bourgignon')
+    .replace(/bouillabaisse/g, 'bouillabaise')
+    .replace(/oysters/g, 'oyster')
+    .replace(/[^a-z ]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+
+function parseRange(dateRange) {
+  if (!dateRange) return null;
+  const months = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+  const parse = (p, fallbackYear) => {
+    const m = p.match(/([A-Za-z]+)\s+(\d{1,2}),?\s*(\d{4})?/);
+    if (!m) return null;
+    const mon = months[m[1].toLowerCase().slice(0,3)];
+    if (!mon) return null;
+    const year = m[3] ? parseInt(m[3]) : fallbackYear;
+    if (!year) return null;
+    return year + '-' + String(mon).padStart(2,'0') + '-' + String(m[2]).padStart(2,'0');
+  };
+  const parts = dateRange.split(/[-–—]/).map(p => p.trim()).filter(Boolean);
+  if (parts.length >= 2) {
+    const endYearM = parts[1].match(/(\d{4})/);
+    const endYear = endYearM ? parseInt(endYearM[1]) : null;
+    const start = parse(parts[0], endYear);
+    const end = parse(parts[1], endYear);
+    if (start && end) return { start, end };
+  }
+  const start = parse(dateRange, null);
+  if (!start) return null;
+  const d = new Date(start + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() + 6);
+  return { start, end: d.toISOString().slice(0, 10) };
+}
+
+let shiftSpecialsMap = null;
+
+function setShiftStatus(msg, isError) {
+  const el = document.getElementById('shift-status');
+  if (!el) return;
+  el.textContent = msg ? ('Shift data: ' + msg) : '';
+  el.style.color = isError ? 'var(--down)' : 'var(--text-3)';
+}
+
+async function loadShiftSpecials() {
+  shiftSpecialsMap = null;
+  const map = {};
+  const reportedDays = {};
+  const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let nights = 0, fetchProblem = null;
+
+  try {
+    const range = parseRange(currentData && currentData.dateRange);
+    if (!range) {
+      fetchProblem = 'could not read week dates from the upload';
+    } else {
+      const resp = await fetch(`${WORKER_URL}/specials?start=${range.start}&end=${range.end}`, {
+        headers: { 'Authorization': `Bearer ${getToken()}` }
+      });
+      if (!resp.ok) {
+        const err = await resp.json().catch(() => ({}));
+        fetchProblem = resp.status === 404
+          ? 'worker is running OLD code without the /specials route — redeploy worker.js'
+          : (err.error || 'server error ' + resp.status);
+      } else {
+        const data = await resp.json();
+        (data.days || []).forEach(day => {
+          const wd = WD[new Date(day.date + 'T12:00:00Z').getUTCDay()];
+          const specials = day.specials || [];
+          if (specials.length) reportedDays[wd] = true;
+          specials.forEach(s => {
+            const k = canonSpecial(s.name);
+            if (!k) return;
+            (map[k] || (map[k] = [])).push({ d: wd, avail: s.avail, sold: s.sold, x: s.x });
+          });
+        });
+        nights = Object.keys(reportedDays).length;
+      }
+    }
+  } catch (e) {
+    fetchProblem = 'could not reach the worker (' + e.message + ')';
+  }
+
+  const manual = (currentData && currentData.manualSpecials) || [];
+  manual.forEach(m => {
+    if (!m || !m.name || !m.d) return;
+    const k = canonSpecial(m.name);
+    if (!k) return;
+    if (!map[k]) map[k] = [];
+    map[k] = map[k].filter(e => e.d !== m.d);
+    map[k].push({ d: m.d, avail: m.avail ?? null, sold: m.sold ?? null, x: !!m.x });
+    reportedDays[m.d] = true;
+  });
+
+  const hasAny = Object.keys(map).length > 0;
+  if (hasAny) {
+    shiftSpecialsMap = { entries: map, reportedDays: reportedDays };
+    const WDALL = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const missing = WDALL.filter(w => !reportedDays[w]);
+    let msg = fetchProblem
+      ? 'shift fetch failed (' + fetchProblem + ') · showing ' + manual.length + ' manual entries only'
+      : 'connected · specials found for ' + nights + ' of 7 nights' +
+        (manual.length ? ' · ' + manual.length + ' manual' : '') +
+        (missing.length ? ' · no data: ' + missing.join(', ') : '');
+    setShiftStatus(msg, !!fetchProblem);
+    renderDashboard();
+  } else if (fetchProblem) {
+    setShiftStatus(fetchProblem, true);
+  } else {
+    setShiftStatus('connected, but 0 of 7 nights have specials in RPI Shift for this week and no manual entries — if reports exist, the worker\'s KV binding points at the wrong namespace', true);
+  }
+}
+
+function shiftEntriesFor(itemName) {
+  if (!shiftSpecialsMap) return null;
+  const entries = shiftSpecialsMap.entries;
+  const ck = canonSpecial(itemName);
+  if (entries[ck]) return entries[ck];
+  const keys = Object.keys(entries);
+  const hit = keys.find(k => k.includes(ck) || ck.includes(k));
+  return hit ? entries[hit] : null;
+}
+
+function normalizeKey(name) {
+  return name.toLowerCase().replace(/^hh:\s*/i, '').replace(/\s+/g, ' ').trim();
+}
+function deltaClass(v) { return v > 2 ? 'up' : v < -2 ? 'down' : 'flat'; }
+function deltaArrow(v) { return v > 2 ? '▲' : v < -2 ? '▼' : '—'; }
+// Cap runaway percentages. When last week's baseline is tiny (e.g. a category
+// that barely existed, then a one-off event lands in it), the raw % explodes
+// into noise like "10000%". Anything past 999% just reads ">999%".
+function pctLabel(v) { const a = Math.abs(Math.round(v)); return (a > 999 ? '>999' : a) + '%'; }
+function deltaTag(cur, prev, cls) {
+  if (prev === null || prev === undefined || prev === 0) return '';
+  const d = (cur - prev) / prev * 100;
+  if (Math.abs(d) < 0.5) return `<span class="${cls} flat" style="opacity:0.6;">same</span>`;
+  return `<span class="${cls} ${deltaClass(d)}">${deltaArrow(d)} ${pctLabel(d)}</span>`;
+}
+
+function hexBlend(hex, w) {
+  const c = hex.replace('#','');
+  // Clamp each channel to 0–255. Without this, a weight outside 0–1 (the PDJ
+  // tiles can produce one when a night's shift count outruns the Toast max)
+  // yields a negative or oversized channel, an invalid hex color, and a blank
+  // white tile with white-on-white text.
+  const clamp = v => Math.max(0, Math.min(255, v));
+  const mix = ch => clamp(Math.round(255*(1-w) + parseInt(ch,16)*w)).toString(16).padStart(2,'0');
+  return '#' + mix(c.substr(0,2)) + mix(c.substr(2,2)) + mix(c.substr(4,2));
+}
+function isLightBg(hex) {
+  const c = hex.replace('#','');
+  const lum = 0.299*parseInt(c.substr(0,2),16) + 0.587*parseInt(c.substr(2,2),16) + 0.114*parseInt(c.substr(4,2),16);
+  return lum > 150;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+}
+
+function renderUncatBanner(uncatItems) {
+  const el = document.getElementById('uncat-banner');
+  if (!el) return;
+  if (!uncatItems || !uncatItems.length) { el.innerHTML = ''; return; }
+  const list = [...uncatItems]
+    .sort((a,b) => (b.qty*b.price) - (a.qty*a.price))
+    .map(i => `${escapeHtml(i.name)} <span style="color:var(--text-3);">(${Math.round(i.qty)} sold · ${fmt(i.qty*i.price)})</span>`)
+    .join(' &middot; ');
+  const snippet = [...uncatItems]
+    .map(i => `'${normName(i.name)}': '???',`)
+    .join('\n');
+  const validKeys = Object.keys(CAT_LABELS).filter(k => k !== 'uncat').join('  ');
+  el.innerHTML = `<div class="warn-box">
+    <b>${uncatItems.length} item${uncatItems.length === 1 ? '' : 's'} couldn't be categorized</b>
+    <div class="warn-items">${list}</div>
+    <div class="warn-hint">These are excluded from every other category until they're mapped. Fix the sales category in Toast, or add them to <code>ITEM_OVERRIDES</code> at the top of this file. If a line is a $0 modifier ring or a kitchen note rather than a sale, add it to <code>ITEM_EXCLUDES</code> instead.</div>
+    <div class="warn-hint"><code>${escapeHtml(snippet).replace(/\n/g, '<br>')}</code></div>
+    <div class="warn-keys">Replace <code>'???'</code> with one of: <code>${escapeHtml(validKeys)}</code></div>
+  </div>`;
+}
+
+// Standard item-grid section (one heat-shaded tile per item). Shared by the
+// Kitchen lens and by the beverage sections of the Somm lens.
+function renderItemGrid(cat, itemsArr, prevLookup, hasPrev, byRev, badgeHtml) {
+  const grp = [...itemsArr]
+    .map(i => ({ ...i, rev: i.qty * i.price }))
+    .sort((a,b) => byRev ? b.rev - a.rev : b.qty - a.qty);
+  const maxR = byRev ? (grp[0]?.rev || 1) : (grp[0]?.qty || 1);
+  const id = 'hmg-' + cat.key;
+  let html = `<div class="hm-cat-section">
+    <div class="hm-cat-header" onclick="toggleHmGroup('${id}')">
+      <span class="leg-dot" style="background:${cat.color}"></span>
+      <span class="hm-cat-label">${cat.label}</span>${badgeHtml || ''}
+      <span class="hm-cat-rev">${fmt(cat.rev)} · ${Math.round(cat.qty).toLocaleString()} sold · ${grp.length} items</span>
+      <span class="hm-cat-toggle" id="${id}-toggle">▼</span>
+    </div>
+    <div class="hm-grid" id="${id}">`;
+  grp.forEach(item => {
+    const metric = byRev ? item.rev : item.qty;
+    const weight = 0.25 + (metric / maxR) * 0.75;
+    const bg = hexBlend(cat.color, weight);
+    const light = isLightBg(bg);
+    const nameCol = light ? '#1a1a18' : '#ffffff';
+    const metaCol = light ? 'rgba(26,26,24,0.65)' : 'rgba(255,255,255,0.8)';
+    const upCol   = light ? '#1a7a3a' : '#a8ffbe';
+    const dnCol   = light ? '#b83030' : '#ffb3b3';
+    const flatCol = light ? 'rgba(26,26,24,0.5)' : 'rgba(255,255,255,0.65)';
+    const name = item.name.replace(/^(GL:|HH:|\d{3,4}[:\s]|B\d{2,4}[:\s]?)\s*/i,'');
+    const prev = hasPrev ? prevLookup[normalizeKey(item.name)] : null;
+    let dHtml = '';
+    if (hasPrev) {
+      if (prev && prev.qty > 0) {
+        const d = (item.qty - prev.qty) / prev.qty * 100;
+        const dc = deltaClass(d);
+        const dCol = dc === 'up' ? upCol : dc === 'down' ? dnCol : flatCol;
+        dHtml = `<div class="hm-delta" style="color:${dCol};">${deltaArrow(d)} ${pctLabel(d)} wow</div>`;
+      } else {
+        dHtml = `<div class="hm-delta" style="color:${flatCol};">★ new</div>`;
+      }
+    }
+    html += `<div class="hm-cell" style="background:${bg};border-left-color:${cat.color};">
+      <div class="hm-name" style="color:${nameCol};">${name}</div>
+      <div class="hm-meta" style="color:${metaCol};">${Math.round(item.qty)} sold · ${fmt(item.rev)}</div>
+      ${dHtml}
+    </div>`;
+  });
+  html += `</div></div>`;
+  return html;
+}
+
+// Dispatcher: lens decides which dashboard renders; metric toggle re-renders either.
+function renderDashboard() {
+  if (!currentData) return;
+  syncToggleButtons();
+  if (currentLens === 'somm') renderSommDashboard();
+  else renderKitchenDashboard();
+}
+
+function renderKitchenDashboard() {
+  if (!currentData) return;
+  const keep = i => {
+    if (isStaffOrComp(i.name) || isMiscRow(i.name) || isExcludedRow(i.name)) return false;
+    if (EXCLUDE_FEES_FROM_TOTALS && categorize(i.name) === 'fees') return false;
+    return true;
+  };
+  const items = (currentData.items || []).filter(keep);
+  const prevItems = (currentData.prevItems || []).filter(keep);
+  const hasPrev = prevItems.length > 0;
+
+  let weekText = 'Week of ' + (currentData.dateRange || '—');
+  if (hasPrev && currentData.prevDateRange) weekText += '  ·  vs ' + currentData.prevDateRange;
+  document.getElementById('week-label').textContent = weekText;
+  if (currentData.uploadedAt) {
+    const d = new Date(currentData.uploadedAt);
+    document.getElementById('uploaded-label').textContent =
+      'Updated ' + d.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' }) +
+      ' ' + d.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' });
+  }
+
+  // Restore kitchen-specific titles & the shift-status line (Somm hides/retitles them).
+  document.getElementById('heatmap-title').textContent = 'Items ranked within each category';
+  document.getElementById('heatmap-hint').textContent = 'weekly specials pinned first, remaining categories by rank · click a header to collapse';
+  document.getElementById('shift-status').style.display = '';
+
+  const cats = {}, prevCats = {};
+  items.forEach(i => { const c = categorize(i.name); (cats[c]||(cats[c]=[])).push(i); });
+  prevItems.forEach(i => { const c = categorize(i.name); (prevCats[c]||(prevCats[c]=[])).push(i); });
+
+  renderUncatBanner(cats['uncat'] || []);
+
+  const prevLookup = {};
+  prevItems.forEach(i => {
+    const k = normalizeKey(i.name);
+    if (!prevLookup[k]) prevLookup[k] = { qty: 0, rev: 0 };
+    prevLookup[k].qty += i.qty;
+    prevLookup[k].rev += i.qty * i.price;
+  });
+
+  const ranking = Object.keys(cats).map(key => ({
+    key, label: CAT_LABELS[key] || key, color: CAT_COLORS[key] || '#8a8577',
+    qty: sumQty(cats[key]), rev: sumRev(cats[key]),
+    prevQty: sumQty(prevCats[key]), prevRev: sumRev(prevCats[key]),
+  })).filter(r => r.qty > 0);
+
+  const byRev = currentView === 'revenue';
+  const sorted = [...ranking].sort((a,b) => byRev ? b.rev - a.rev : b.qty - a.qty);
+
+  const totalRev = ranking.reduce((s,r)=>s+r.rev, 0);
+  const totalQty = ranking.reduce((s,r)=>s+r.qty, 0);
+  const prevTotalRev = Object.keys(prevCats).reduce((s,k)=>s+sumRev(prevCats[k]), 0);
+  const prevTotalQty = Object.keys(prevCats).reduce((s,k)=>s+sumQty(prevCats[k]), 0);
+  const topCat = sorted.find(r => r.key !== 'uncat' && r.key !== 'fees') || sorted[0];
+
+  document.getElementById('kpi-grid').innerHTML = [
+    { label:'Est. revenue', val:fmt(totalRev), sub:`${items.length} items`,
+      delta: hasPrev ? deltaTag(totalRev, prevTotalRev, 'kpi-delta') : '' },
+    { label:'Total sold', val:Math.round(totalQty).toLocaleString(), sub:`${ranking.length} categories`,
+      delta: hasPrev ? deltaTag(totalQty, prevTotalQty, 'kpi-delta') : '' },
+    { label:'Top category', val:topCat ? topCat.label.split(' ')[0] : '—',
+      sub:topCat ? (byRev ? fmt(topCat.rev) : `${Math.round(topCat.qty).toLocaleString()} sold`) : '', delta:'' },
+  ].map(k => `<div class="kpi"><div class="kpi-label">${k.label}</div><div class="kpi-val">${k.val}</div><div class="kpi-sub">${k.sub}</div>${k.delta||''}</div>`).join('');
+
+  document.getElementById('ranking-title').textContent =
+    byRev ? 'Categories ranked by revenue' : 'Categories ranked by quantity';
+  const totalMetric = byRev ? totalRev : totalQty;
+  const maxVal = sorted.length ? (byRev ? sorted[0].rev : sorted[0].qty) : 1;
+  const axisMax = niceCeil(maxVal);
+  const axisTicks = [0, 0.25, 0.5, 0.75, 1]
+    .map(f => `<span>${axisLabel(axisMax * f, byRev)}</span>`).join('');
+  const headerHtml = `<div class="cat-header-row">
+    <span class="cat-rank">#</span>
+    <span class="cat-name">Category</span>
+    <span class="cat-axis"><span class="axis-scale">${axisTicks}</span></span>
+    <span class="cat-share">%</span>
+    <span class="cat-val">${byRev ? 'Revenue' : 'Qty sold'}</span>
+    <span class="cat-sub">${byRev ? 'Qty sold' : 'Revenue'}</span>
+    ${hasPrev ? '<span class="cat-delta" style="color:var(--text-3);">vs last wk</span>' : ''}
+  </div>`;
+  document.getElementById('ranking-list').innerHTML = headerHtml + sorted.map((r, idx) => {
+    const val = byRev ? r.rev : r.qty;
+    const prevVal = byRev ? r.prevRev : r.prevQty;
+    const share = totalMetric > 0 ? val / totalMetric * 100 : 0;
+    const width = axisMax > 0 ? Math.max(1.5, val / axisMax * 100) : 0;
+    const main = byRev ? fmt(r.rev) : Math.round(r.qty).toLocaleString();
+    const sub  = byRev ? `${Math.round(r.qty).toLocaleString()} sold` : fmt(r.rev);
+    return `<div class="cat-row" onclick="jumpToCategory('${r.key}')" title="View ${r.label} items">
+      <span class="cat-rank">${idx+1}</span>
+      <span class="cat-name">${r.label}</span>
+      <span class="cat-bar" title="${main} · ${share < 1 ? share.toFixed(1) : Math.round(share)}% of the week's total · axis 0–${byRev ? fmt(axisMax) : Math.round(axisMax).toLocaleString()}"><span class="cat-bar-fill" style="width:${width}%;background:${r.color};"></span></span>
+      <span class="cat-share">${share < 1 ? share.toFixed(1) : Math.round(share)}%</span>
+      <span class="cat-val">${main}</span>
+      <span class="cat-sub">${sub}</span>
+      ${hasPrev ? (deltaTag(val, prevVal, 'cat-delta') || '<span class="cat-delta flat">new</span>') : ''}
+    </div>`;
+  }).join('');
+
+  const PIN_ORDER = { pdj: 0, tartare: 1, uncat: 2 };
+  const hmOrder = sorted.slice().sort((a, b) => {
+    const pa = (a.key in PIN_ORDER) ? PIN_ORDER[a.key] : 99;
+    const pb = (b.key in PIN_ORDER) ? PIN_ORDER[b.key] : 99;
+    if (pa !== pb) return pa - pb;
+    return 0;
+  });
+  let hmHtml = '';
+  hmOrder.forEach(cat => {
+    if (NIGHTLY_SPECIALS[cat.key]) {
+      hmHtml += renderNightlySection(cat, cats[cat.key], prevLookup, hasPrev, byRev, NIGHTLY_SPECIALS[cat.key]);
+      return;
+    }
+    if (cat.key === 'pdj') {
+      hmHtml += renderPdjSection(cat, cats[cat.key], prevLookup, hasPrev, byRev);
+      return;
+    }
+    const pinBadge = (cat.key === 'uncat') ? '<span class="hm-warn-badge">Fix in Toast</span>'
+                   : (cat.key === 'retail') ? '<span class="hm-pinned-badge">Off-premise</span>' : '';
+    hmHtml += renderItemGrid(cat, cats[cat.key], prevLookup, hasPrev, byRev, pinBadge);
+  });
+  document.getElementById('heatmap').innerHTML = hmHtml;
+
+  document.getElementById('dashboard').classList.add('active');
+}
+
+// ── Somm lens ───────────────────────────────────────────────────────────────
+// Same weekly data, wine-and-bar framing: beverage categories only, wine split
+// into by-the-glass / by-the-bottle, cellar bottles flagged, and wine lines
+// with no GL:/BTL: prefix surfaced for Rebecca to fix in Toast.
+
+// One wine section (glass / bottle / service-unspecified). opts: {showUnit, cellar, badge, emptyHint}
+function renderWineSection(title, gid, list, prevLookup, hasPrev, byRev, opts) {
+  opts = opts || {};
+  const color = CAT_COLORS.wine;
+  const grp = [...list]
+    .map(i => ({ ...i, rev: i.qty * i.price }))
+    .sort((a,b) => byRev ? b.rev - a.rev : b.qty - a.qty);
+  const catRev = grp.reduce((s,i)=>s+i.rev, 0);
+  const catQty = grp.reduce((s,i)=>s+i.qty, 0);
+  const maxR = byRev ? (grp[0]?.rev || 1) : (grp[0]?.qty || 1);
+  const id = 'hmg-' + gid;
+  let html = `<div class="hm-cat-section">
+    <div class="hm-cat-header" onclick="toggleHmGroup('${id}')">
+      <span class="leg-dot" style="background:${color}"></span>
+      <span class="hm-cat-label">${title}</span>${opts.badge || ''}
+      <span class="hm-cat-rev">${fmt(catRev)} · ${Math.round(catQty).toLocaleString()} sold · ${grp.length} labels</span>
+      <span class="hm-cat-toggle" id="${id}-toggle">▼</span>
+    </div>
+    <div class="hm-grid" id="${id}">`;
+  if (!grp.length) {
+    html += `<div class="hm-cell" style="background:#efede6;border-left-color:${color};">
+      <div class="hm-meta" style="color:var(--text-3);">${opts.emptyHint || 'Nothing here this week.'}</div>
+    </div>`;
+  }
+  grp.forEach(item => {
+    const metric = byRev ? item.rev : item.qty;
+    const weight = 0.25 + (metric / maxR) * 0.75;
+    const bg = hexBlend(color, weight);
+    const light = isLightBg(bg);
+    const nameCol = light ? '#1a1a18' : '#ffffff';
+    const metaCol = light ? 'rgba(26,26,24,0.65)' : 'rgba(255,255,255,0.8)';
+    const upCol   = light ? '#1a7a3a' : '#a8ffbe';
+    const dnCol   = light ? '#b83030' : '#ffb3b3';
+    const flatCol = light ? 'rgba(26,26,24,0.5)' : 'rgba(255,255,255,0.65)';
+    const name = item.name.replace(/^(GL:|BTL:|HH:|\d{3,4}[:\s]|B\d{2,4}[:\s]?)\s*/i,'');
+    const unit = item.price;
+    const cellar = opts.cellar && unit >= CELLAR_MIN;
+    const metaBits = `${Math.round(item.qty)} sold · ${fmt(item.rev)}` + (opts.showUnit ? ` · ${fmt(unit)} ea` : '');
+    const prev = hasPrev ? prevLookup[normalizeKey(item.name)] : null;
+    let dHtml = '';
+    if (hasPrev) {
+      if (prev && prev.qty > 0) {
+        const d = (item.qty - prev.qty) / prev.qty * 100;
+        const dc = deltaClass(d);
+        const dCol = dc === 'up' ? upCol : dc === 'down' ? dnCol : flatCol;
+        dHtml = `<div class="hm-delta" style="color:${dCol};">${deltaArrow(d)} ${pctLabel(d)} wow</div>`;
+      } else {
+        dHtml = `<div class="hm-delta" style="color:${flatCol};">★ new</div>`;
+      }
+    }
+    const badge = cellar ? `<span class="hm-cellar-badge" title="High-ticket bottle (≥ ${fmt(CELLAR_MIN)} per unit)">✦</span>` : '';
+    html += `<div class="hm-cell" style="background:${bg};border-left-color:${color};">
+      <div class="hm-name" style="color:${nameCol};">${name}${badge}</div>
+      <div class="hm-meta" style="color:${metaCol};">${metaBits}</div>
+      ${dHtml}
+    </div>`;
+  });
+  html += `</div></div>`;
+  return html;
+}
+
+function renderSommDashboard() {
+  if (!currentData) return;
+  const keep = i => {
+    if (isStaffOrComp(i.name) || isMiscRow(i.name) || isExcludedRow(i.name)) return false;
+    if (EXCLUDE_FEES_FROM_TOTALS && categorize(i.name) === 'fees') return false;
+    return true;
+  };
+  const items = (currentData.items || []).filter(keep);
+  const prevItems = (currentData.prevItems || []).filter(keep);
+  const hasPrev = prevItems.length > 0;
+  const byRev = currentView === 'revenue';
+
+  let weekText = 'Week of ' + (currentData.dateRange || '—');
+  if (hasPrev && currentData.prevDateRange) weekText += '  ·  vs ' + currentData.prevDateRange;
+  document.getElementById('week-label').textContent = weekText;
+  if (currentData.uploadedAt) {
+    const d = new Date(currentData.uploadedAt);
+    document.getElementById('uploaded-label').textContent =
+      'Updated ' + d.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' }) +
+      ' ' + d.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' });
+  }
+
+  // Shift specials are a food concern — hide that line in Somm view.
+  const ss = document.getElementById('shift-status');
+  if (ss) ss.style.display = 'none';
+
+  const cats = {}, prevCats = {};
+  items.forEach(i => { const c = categorize(i.name); (cats[c]||(cats[c]=[])).push(i); });
+  prevItems.forEach(i => { const c = categorize(i.name); (prevCats[c]||(prevCats[c]=[])).push(i); });
+
+  renderUncatBanner(cats['uncat'] || []);
+
+  const prevLookup = {};
+  prevItems.forEach(i => {
+    const k = normalizeKey(i.name);
+    if (!prevLookup[k]) prevLookup[k] = { qty: 0, rev: 0 };
+    prevLookup[k].qty += i.qty;
+    prevLookup[k].rev += i.qty * i.price;
+  });
+
+  const BEV = ['wine','dessertwine','spirit','cocktail','beer','na','coffee'];
+  const cRev = k => sumRev(cats[k] || []);
+  const cQty = k => sumQty(cats[k] || []);
+  const pRev = k => sumRev(prevCats[k] || []);
+
+  const totalRev = Object.keys(cats).reduce((s,k)=>s+sumRev(cats[k]), 0);
+  const bevRev = BEV.reduce((s,k)=>s+cRev(k), 0);
+  const prevBevRev = BEV.reduce((s,k)=>s+pRev(k), 0);
+  const wineRev = cRev('wine');
+  const prevWineRev = pRev('wine');
+  const barRev = cRev('spirit') + cRev('cocktail');
+  const prevBarRev = pRev('spirit') + pRev('cocktail');
+  // Retail / off-premise bottle sales — wine-program revenue, but NOT on-premise
+  // beverage service, so it's kept out of the beverage KPIs and the glass/bottle
+  // split below, then shown in its own section at the end of the card.
+  const retailRev = cRev('retail');
+
+  // Wine service split. BTG bottles (opened to pour by the glass) get their own
+  // bucket so they don't sit inside the cellar / by-the-bottle numbers.
+  const wineItems = (cats['wine'] || []).map(i => ({ ...i, rev: i.qty * i.price, svc: wineService(i.name) }));
+  const glass  = wineItems.filter(i => i.svc === 'glass');
+  const bottle = wineItems.filter(i => i.svc === 'bottle');
+  const btgBottles = wineItems.filter(i => i.svc === 'btg');
+  const unknown = wineItems.filter(i => i.svc === 'unknown');
+  const glassRev  = glass.reduce((s,i)=>s+i.rev, 0);
+  const bottleRev = bottle.reduce((s,i)=>s+i.rev, 0);
+  const btgRev    = btgBottles.reduce((s,i)=>s+i.rev, 0);
+  const splitBase = glassRev + bottleRev;
+  const glassPct  = splitBase > 0 ? Math.round(glassRev / splitBase * 100) : 0;
+  const bottlePct = splitBase > 0 ? 100 - glassPct : 0;
+
+  // KPIs — money-centric regardless of the metric toggle.
+  const bevShare = totalRev > 0 ? Math.round(bevRev / totalRev * 100) : 0;
+  const wineShareBev = bevRev > 0 ? Math.round(wineRev / bevRev * 100) : 0;
+  const kpis = [
+    { label:'Beverage revenue', val:fmt(bevRev), sub:`${bevShare}% of est. revenue`,
+      delta: hasPrev ? deltaTag(bevRev, prevBevRev, 'kpi-delta') : '' },
+    { label:'Wine', val:fmt(wineRev), sub:`${wineShareBev}% of beverage`,
+      delta: hasPrev ? deltaTag(wineRev, prevWineRev, 'kpi-delta') : '' },
+    { label:'Bar (spirits + cocktails)', val:fmt(barRev), sub:'poured drinks',
+      delta: hasPrev ? deltaTag(barRev, prevBarRev, 'kpi-delta') : '' },
+    { label:'Wine glass / bottle', val:`${glassPct}% / ${bottlePct}%`,
+      sub:`${fmt(glassRev)} by the glass · ${fmt(bottleRev)} by the bottle`, delta:'' },
+  ];
+  document.getElementById('kpi-grid').innerHTML = kpis.map(k =>
+    `<div class="kpi"><div class="kpi-label">${k.label}</div><div class="kpi-val">${k.val}</div><div class="kpi-sub">${k.sub}</div>${k.delta||''}</div>`).join('');
+
+  // Beverage category ranking.
+  document.getElementById('ranking-title').textContent =
+    byRev ? 'Beverage categories ranked by revenue' : 'Beverage categories ranked by quantity';
+  const bevRanking = BEV.map(key => ({
+    key, label: CAT_LABELS[key] || key, color: CAT_COLORS[key] || '#8a8577',
+    qty: cQty(key), rev: cRev(key),
+    prevQty: sumQty(prevCats[key] || []), prevRev: pRev(key),
+  })).filter(r => r.qty > 0).sort((a,b) => byRev ? b.rev - a.rev : b.qty - a.qty);
+
+  const totalMetric = byRev ? bevRev : bevRanking.reduce((s,r)=>s+r.qty, 0);
+  const maxVal = bevRanking.length ? (byRev ? bevRanking[0].rev : bevRanking[0].qty) : 1;
+  const axisMax = niceCeil(maxVal);
+  const axisTicks = [0, 0.25, 0.5, 0.75, 1]
+    .map(f => `<span>${axisLabel(axisMax * f, byRev)}</span>`).join('');
+  const headerHtml = `<div class="cat-header-row">
+    <span class="cat-rank">#</span>
+    <span class="cat-name">Category</span>
+    <span class="cat-axis"><span class="axis-scale">${axisTicks}</span></span>
+    <span class="cat-share">%</span>
+    <span class="cat-val">${byRev ? 'Revenue' : 'Qty sold'}</span>
+    <span class="cat-sub">${byRev ? 'Qty sold' : 'Revenue'}</span>
+    ${hasPrev ? '<span class="cat-delta" style="color:var(--text-3);">vs last wk</span>' : ''}
+  </div>`;
+  const wineJump = glass.length ? 'wine-glass' : (bottle.length ? 'wine-bottle' : (btgBottles.length ? 'wine-btg' : 'wine-unknown'));
+  document.getElementById('ranking-list').innerHTML = headerHtml + bevRanking.map((r, idx) => {
+    const val = byRev ? r.rev : r.qty;
+    const prevVal = byRev ? r.prevRev : r.prevQty;
+    const share = totalMetric > 0 ? val / totalMetric * 100 : 0;
+    const width = axisMax > 0 ? Math.max(1.5, val / axisMax * 100) : 0;
+    const main = byRev ? fmt(r.rev) : Math.round(r.qty).toLocaleString();
+    const sub  = byRev ? `${Math.round(r.qty).toLocaleString()} sold` : fmt(r.rev);
+    const jump = r.key === 'wine' ? wineJump : r.key;
+    return `<div class="cat-row" onclick="jumpToCategory('${jump}')" title="View ${r.label}">
+      <span class="cat-rank">${idx+1}</span>
+      <span class="cat-name">${r.label}</span>
+      <span class="cat-bar" title="${main} · ${share < 1 ? share.toFixed(1) : Math.round(share)}% of beverage · axis 0–${byRev ? fmt(axisMax) : Math.round(axisMax).toLocaleString()}"><span class="cat-bar-fill" style="width:${width}%;background:${r.color};"></span></span>
+      <span class="cat-share">${share < 1 ? share.toFixed(1) : Math.round(share)}%</span>
+      <span class="cat-val">${main}</span>
+      <span class="cat-sub">${sub}</span>
+      ${hasPrev ? (deltaTag(val, prevVal, 'cat-delta') || '<span class="cat-delta flat">new</span>') : ''}
+    </div>`;
+  }).join('');
+
+  // Heatmap card titles for the Somm framing.
+  document.getElementById('heatmap-title').textContent = 'Wine program & bar';
+  document.getElementById('heatmap-hint').textContent = 'wine split by the glass vs the bottle, then dessert wine, spirits & cocktails · click a header to collapse';
+
+  const foodOtherRev = totalRev - bevRev - retailRev;
+  const btgCtx = btgBottles.length
+    ? ` · BTG bottles (glass-list wines by the bottle): ${fmt(btgRev)} (${Math.round(btgBottles.reduce((s,i)=>s+i.qty,0)).toLocaleString()} btl) — separate from both the by-the-glass pours and the cellar`
+    : '';
+  const retailCtx = retailRev > 0
+    ? ` · Retail / off-premise (shown below, kept out of the beverage numbers): ${fmt(retailRev)}`
+    : '';
+  const ctxLine = `<div class="somm-muted">Food &amp; other (not shown in this view): ${fmt(foodOtherRev)} · beverage is ${bevShare}% of the week by revenue${retailCtx}${btgCtx}</div>`;
+
+  let hmHtml = '';
+  hmHtml += renderWineSection('Wine — by the glass', 'wine-glass', glass, prevLookup, hasPrev, byRev,
+    { showUnit:false, emptyHint:'No by-the-glass pours rung this week.' });
+  hmHtml += renderWineSection('Wine — by the bottle', 'wine-bottle', bottle, prevLookup, hasPrev, byRev,
+    { showUnit:true, cellar:true, badge:'<span class="hm-pinned-badge">Cellar</span>', emptyHint:'No bottles rung this week.' });
+  if (btgBottles.length) {
+    hmHtml += renderWineSection('Wine — BTG bottles (glass-list wines, by the bottle)', 'wine-btg', btgBottles, prevLookup, hasPrev, byRev,
+      { showUnit:true, badge:'<span class="hm-pinned-badge">BTG bottles</span>',
+        emptyHint:'No BTG bottles rung this week.' });
+  }
+  if (unknown.length) {
+    hmHtml += renderWineSection('Wine — service unspecified', 'wine-unknown', unknown, prevLookup, hasPrev, byRev,
+      { showUnit:true, badge:'<span class="hm-warn-badge">Add GL:/BTL:</span>' });
+  }
+  ['dessertwine','spirit','cocktail','beer','na','coffee'].forEach(key => {
+    if (!(cats[key] && cats[key].length)) return;
+    const cat = { key, label: CAT_LABELS[key] || key, color: CAT_COLORS[key] || '#8a8577', rev: cRev(key), qty: cQty(key) };
+    hmHtml += renderItemGrid(cat, cats[key], prevLookup, hasPrev, byRev, '');
+  });
+  // Retail / off-premise bottle sales — wine-program relevant, so the somm sees
+  // it, but it sits below the service categories and stays out of the beverage
+  // KPIs and the glass/bottle split above.
+  if (cats['retail'] && cats['retail'].length) {
+    const cat = { key:'retail', label: CAT_LABELS.retail, color: CAT_COLORS.retail, rev: retailRev, qty: cQty('retail') };
+    hmHtml += renderItemGrid(cat, cats['retail'], prevLookup, hasPrev, byRev,
+      '<span class="hm-pinned-badge">Off-premise</span>');
+  }
+
+  document.getElementById('heatmap').innerHTML = ctxLine + hmHtml;
+  document.getElementById('dashboard').classList.add('active');
+}
+
+function renderPdjSection(cat, items, prevLookup, hasPrev, byRev) {
+  const range = parseRange(currentData.dateRange);
+  const dateOf = (wd) => {
+    if (!range) return null;
+    const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const start = new Date(range.start + 'T12:00:00Z');
+    const end   = new Date(range.end   + 'T12:00:00Z');
+    for (const d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate()+1)) {
+      if (WD[d.getUTCDay()] === wd) return (d.getUTCMonth()+1) + '/' + d.getUTCDate();
+    }
+    return null;
+  };
+
+  const NIGHT_ORDER = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const enriched = items.map(i => ({
+    ...i, rev: i.qty * i.price, night: pdjNight(i.name)
+  })).sort((a, b) => {
+    const ai = a.night ? NIGHT_ORDER.indexOf(a.night) : 99;
+    const bi = b.night ? NIGHT_ORDER.indexOf(b.night) : 99;
+    if (ai !== bi) return ai - bi;
+    return byRev ? b.rev - a.rev : b.qty - a.qty;
+  });
+
+  const id = 'hmg-' + cat.key;
+  let html = `<div class="hm-cat-section">
+    <div class="hm-cat-header" onclick="toggleHmGroup('${id}')">
+      <span class="leg-dot" style="background:${cat.color}"></span>
+      <span class="hm-cat-label">${cat.label}</span><span class="hm-pinned-badge">Pinned</span>
+      <span class="hm-cat-rev">${fmt(cat.rev)} · ${Math.round(cat.qty).toLocaleString()} sold · ${enriched.length} nights</span>
+      <span class="hm-cat-toggle" id="${id}-toggle">▼</span>
+    </div>
+    <div class="hm-grid" id="${id}">`;
+
+  enriched.forEach(item => {
+    const night = item.night;
+    const dateLbl = night ? dateOf(night) : null;
+    const entries = shiftSpecialsMap ? (shiftEntriesFor(item.name) || []) : [];
+    const en = night ? entries.find(e => e.d === night) : entries[0];
+
+    let soldN = null, availN = null, wasX = false;
+    if (en) {
+      const s = parseFloat(en.sold), a = parseFloat(en.avail);
+      if (!isNaN(s)) soldN = s;
+      if (!isNaN(a)) availN = a;
+      wasX = !!en.x;
+    }
+
+    const toastQty = Math.round(item.qty);
+    const displaySold = (soldN !== null) ? soldN : toastQty;
+    const soldOut = availN !== null && soldN !== null && soldN >= availN;
+    const disagree = soldN !== null && Math.abs(soldN - toastQty) >= 1;
+
+    const maxSold = Math.max(...enriched.map(x => Math.round(x.qty)), 1);
+    // displaySold comes from the shift log, maxSold from Toast — a night whose
+    // shift count outruns the Toast max would push weight past 1, so clamp it.
+    const weight = Math.min(1, 0.35 + (displaySold / maxSold) * 0.65);
+    const bg = hexBlend(cat.color, weight);
+    const light = isLightBg(bg);
+    const nameCol = light ? '#1a1a18' : '#ffffff';
+    const metaCol = light ? 'rgba(26,26,24,0.65)' : 'rgba(255,255,255,0.82)';
+    const softCol = light ? 'rgba(26,26,24,0.5)'  : 'rgba(255,255,255,0.7)';
+    const upCol   = light ? '#1a7a3a' : '#a8ffbe';
+    const dnCol   = light ? '#b83030' : '#ffb3b3';
+    const flatCol = softCol;
+
+    let dHtml = '';
+    if (hasPrev) {
+      const prev = prevLookup[normalizeKey(item.name)];
+      if (prev && prev.qty > 0) {
+        const dv = (item.qty - prev.qty) / prev.qty * 100;
+        const dc = deltaClass(dv);
+        const dCol = dc === 'up' ? upCol : dc === 'down' ? dnCol : flatCol;
+        dHtml = `<div class="hm-delta" style="color:${dCol};">${deltaArrow(dv)} ${pctLabel(dv)} wow</div>`;
+      } else {
+        dHtml = `<div class="hm-delta" style="color:${flatCol};">★ new</div>`;
+      }
+    }
+
+    const headerText = night
+      ? (WD_LONG[night].toUpperCase() + (dateLbl ? '  ·  ' + dateLbl : ''))
+      : 'NIGHT UNKNOWN';
+
+    let heroVal, heroSub = '', heroSoldOut = false;
+    if (wasX) { heroVal = '86'; heroSub = 'sold out early'; heroSoldOut = true; }
+    else if (availN !== null) {
+      heroVal = displaySold + ' of ' + availN + ' sold';
+      // "# left over" removed per request — surface only the sold-out state.
+      if (soldOut) { heroSub = 'sold out'; heroSoldOut = true; }
+    } else {
+      heroVal = displaySold + ' sold';
+      heroSub = (soldN === null) ? 'count not entered' : '';
+    }
+    const reconLine = disagree
+      ? `Toast ${toastQty} · Shift ${soldN} — check counts`
+      : '';
+
+    html += `<div class="hm-cell" style="background:${bg};border-left-color:${cat.color};">
+      <div class="hm-day-label" style="color:${softCol};">${headerText}</div>
+      <div class="hm-name" style="color:${nameCol};margin-top:2px;">${item.name.replace(/^(GL:|HH:)\s*/i,'')}</div>
+      <div class="hm-day-val" style="color:${nameCol};margin-top:4px;">${heroVal}</div>
+      ${heroSub ? `<div class="hm-day-sub" style="color:${heroSoldOut ? dnCol : metaCol};">${heroSub}</div>` : ''}
+      ${reconLine ? `<div class="hm-day-sub" style="color:${metaCol};">${reconLine}</div>` : ''}
+      ${dHtml}
+    </div>`;
+  });
+
+  html += `</div></div>`;
+  return html;
+}
+
+// Nightly (every-night) specials: category key -> the name used in RPI Shift / manual counts.
+const NIGHTLY_SPECIALS = { tartare: 'Steak Tartare' };
+
+function renderNightlySection(cat, items, prevLookup, hasPrev, byRev, specialName) {
+  // Sum every Toast line in the category (e.g. "Steak Tartare" + an "HH:" ring) rather than taking the first.
+  const item = (items && items.length)
+    ? { name: items[0].name, qty: sumQty(items), rev: sumRev(items) }
+    : null;
+  const id = 'hmg-' + cat.key;
+
+  const loggedEntries = shiftSpecialsMap ? (shiftEntriesFor(specialName) || []) : [];
+  const loggedSold = loggedEntries.reduce((s, e) => {
+    const v = parseFloat(e.sold); return s + (isNaN(v) ? 0 : v);
+  }, 0);
+  const loggedDays = loggedEntries.filter(e => e.sold !== null && e.sold !== '' && !isNaN(parseFloat(e.sold))).map(e => e.d);
+  const remainder = item ? Math.round(item.qty) - loggedSold : 0;
+  let reconLine = '';
+  if (item && loggedDays.length > 0 && loggedDays.length < 7) {
+    const WDALL2 = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const unknown = WDALL2.filter(w => !loggedDays.includes(w));
+    if (remainder > 0)      reconLine = `≈${remainder} across ${unknown.join('+')}`;
+    else if (remainder < 0) reconLine = `exceeds Toast by ${-remainder}`;
+  }
+
+  let wowText = '';
+  if (item && hasPrev) {
+    const prevQty = [...new Set(items.map(i => normalizeKey(i.name)))]
+      .reduce((s, k) => s + ((prevLookup[k] && prevLookup[k].qty) || 0), 0);
+    if (prevQty > 0) {
+      const dv = (item.qty - prevQty) / prevQty * 100;
+      wowText = ` · ${deltaArrow(dv)} ${pctLabel(dv)} wow`;
+    }
+  }
+  const soldTotal = item ? Math.round(item.qty).toLocaleString() : Math.round(cat.qty).toLocaleString();
+  const headerStat = `${fmt(cat.rev)} · ${soldTotal} sold this week${wowText}${reconLine ? ' · ' + reconLine : ''}`;
+
+  let html = `<div class="hm-cat-section">
+    <div class="hm-cat-header" onclick="toggleHmGroup('${id}')">
+      <span class="leg-dot" style="background:${cat.color}"></span>
+      <span class="hm-cat-label">${cat.label}</span><span class="hm-pinned-badge">Pinned</span>
+      <span class="hm-cat-rev">${headerStat}</span>
+      <span class="hm-cat-toggle" id="${id}-toggle">▼</span>
+    </div>
+    <div class="hm-grid" id="${id}">`;
+
+  const range = parseRange(currentData.dateRange);
+  const entries = loggedEntries;
+  const byDay = {}; entries.forEach(en => { byDay[en.d] = en; });
+  const reported = shiftSpecialsMap ? (shiftSpecialsMap.reportedDays || {}) : {};
+  const tiles = [];
+  if (range) {
+    const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const soldVals = entries.map(e => parseFloat(e.sold)).filter(v => !isNaN(v));
+    const maxSold = soldVals.length ? Math.max(...soldVals, 1) : 1;
+    const start = new Date(range.start + 'T12:00:00Z');
+    const end   = new Date(range.end   + 'T12:00:00Z');
+    for (const d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
+      const wd = WD[d.getUTCDay()];
+      const dateLbl = (d.getUTCMonth()+1) + '/' + d.getUTCDate();
+      const en = byDay[wd];
+      let valHtml, subHtml = '', weight, sortKey;
+      if (en) {
+        const soldN = parseFloat(en.sold), availN = parseFloat(en.avail);
+        const hasSold = en.sold !== null && en.sold !== '' && !isNaN(soldN);
+        const hasAvail = en.avail !== null && en.avail !== '' && !isNaN(availN);
+        if (en.x) { valHtml = '86'; weight = 1.0; sortKey = -1; }
+        else if (hasSold) {
+          valHtml = en.sold + (hasAvail ? '/' + en.avail : '') + ' sold';
+          subHtml = (hasAvail && soldN >= availN) ? 'sold out' : '';
+          weight = 0.4 + (soldN / maxSold) * 0.6;
+          sortKey = soldN;
+        }
+        else if (hasAvail) { valHtml = '—/' + en.avail; subHtml = 'sold not entered'; weight = 0.35; sortKey = -2; }
+        else { valHtml = '—'; subHtml = 'not entered'; weight = 0.25; sortKey = -3; }
+      } else if (reported[wd]) {
+        valHtml = '—'; subHtml = 'not listed'; weight = 0.2; sortKey = -4;
+      } else {
+        valHtml = '—'; subHtml = 'no data'; weight = 0.14; sortKey = -5;
+      }
+      if (remainder > 0 && (!en || en.sold === null || en.sold === '' || isNaN(parseFloat(en.sold))) && !((en||{}).x)) {
+        subHtml = (subHtml ? subHtml + ' · ' : '') + 'part of ≈' + remainder + ' unlogged';
+      }
+      const bg = hexBlend(cat.color, weight);
+      const light = isLightBg(bg);
+      const nameCol = light ? '#1a1a18' : '#ffffff';
+      const metaCol = light ? 'rgba(26,26,24,0.6)' : 'rgba(255,255,255,0.8)';
+      const subCol = (subHtml === 'sold out') ? (light ? '#b83030' : '#ffb3b3') : metaCol;
+      tiles.push({
+        day: wd,
+        sortKey,
+        html: `<div class="hm-day-cell" style="background:${bg};border-left-color:${cat.color};">
+          <div class="hm-day-label" style="color:${metaCol};">${wd.toUpperCase()} ${dateLbl}</div>
+          <div class="hm-day-val" style="color:${nameCol};">${valHtml}</div>
+          ${subHtml ? `<div class="hm-day-sub" style="color:${subCol};">${subHtml}</div>` : ''}
+        </div>`
+      });
+    }
+  }
+  const DAY_ORDER = { Mon:0, Tue:1, Wed:2, Thu:3, Fri:4, Sat:5, Sun:6 };
+  tiles.sort((a, b) => (DAY_ORDER[a.day] ?? 7) - (DAY_ORDER[b.day] ?? 7));
+  html += tiles.map(t => t.html).join('');
+  html += `</div></div>`;
+  return html;
+}
+
+function jumpToCategory(key) {
+  const grid = document.getElementById('hmg-' + key);
+  if (!grid) return;
+  grid.classList.remove('collapsed');
+  const tog = document.getElementById('hmg-' + key + '-toggle');
+  if (tog) tog.textContent = '▼';
+  const section = grid.closest('.hm-cat-section');
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  section.classList.remove('flash');
+  void section.offsetWidth;
+  section.classList.add('flash');
+}
+
+function toggleHmGroup(id) {
+  const el = document.getElementById(id);
+  const tog = document.getElementById(id + '-toggle');
+  tog.textContent = el.classList.toggle('collapsed') ? '▶' : '▼';
+}
+
+function syncToggleButtons() {
+  document.getElementById('tg-kitchen').classList.toggle('active', currentLens === 'kitchen');
+  document.getElementById('tg-somm').classList.toggle('active', currentLens === 'somm');
+  document.getElementById('tg-revenue').classList.toggle('active', currentView === 'revenue');
+  document.getElementById('tg-quantity').classList.toggle('active', currentView === 'quantity');
+}
+
+function setLens(lens) {
+  currentLens = lens;
+  // Keep the URL in step so a mid-session switch is bookmarkable/shareable.
+  try {
+    const u = new URL(location.href);
+    if (lens === 'somm') u.searchParams.set('view', 'somm');
+    else u.searchParams.delete('view');
+    history.replaceState(null, '', u);
+  } catch (e) {}
+  if (currentData) renderDashboard();
+  else syncToggleButtons();
+}
+
+function setView(view) {
+  currentView = view;
+  syncToggleButtons();
+  if (currentData) renderDashboard();
 }
 </script>
 </body>
