@@ -6,6 +6,7 @@
 <title>River Pointe Inn — Upload to Chef View</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -37,6 +38,12 @@ header { background: var(--surface); border-bottom: 1px solid var(--border); pad
 #status.error { color: var(--down); }
 .hint { font-size: 12px; color: var(--text-3); margin-bottom: 16px; }
 .hint code { background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 1px 5px; font-size: 11px; }
+.pdf-drop { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px; border: 1px solid var(--border); border-radius: var(--r); background: var(--bg); }
+.pdf-drop input[type=file] { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--text-2); }
+.pdf-drop input[type=file]::file-selector-button { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: #fff; background: var(--accent); border: none; border-radius: var(--r); padding: 7px 14px; margin-right: 10px; cursor: pointer; }
+.pdf-drop input[type=file]::file-selector-button:hover { opacity: 0.88; }
+.pdf-hint { font-size: 11px; color: var(--text-3); }
+.divider { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; }
 </style>
 </head>
 <body>
@@ -57,6 +64,11 @@ header { background: var(--surface); border-bottom: 1px solid var(--border); pad
 
   <div class="paste-card" id="card-this">
     <div class="paste-label">This week's Toast product mix export</div>
+    <div class="pdf-drop">
+      <input type="file" id="pdf-file" accept="application/pdf,.pdf" onchange="handlePdf(this)">
+      <span class="pdf-hint">Pick the Toast <strong>PDF</strong> — it's read straight from the file (columns and all), no copy-paste needed.</span>
+    </div>
+    <span class="divider">or paste the text</span>
     <textarea id="raw-this" placeholder="Paste the full export text here..."></textarea>
   </div>
 
@@ -88,6 +100,70 @@ header { background: var(--surface); border-bottom: 1px solid var(--border); pad
 // field above and lives only in this browser's localStorage.
 // ══════════════════════════════════════════════════════════════════════════
 const WORKER_URL = 'https://rpi-pmix-backend.amusementstandards.workers.dev';
+
+// ── PDF reader ──────────────────────────────────────────────────────────────
+// Toast's PDF export sometimes copy-pastes with the spaces stripped out
+// ("Cocktails14$20.00"), which breaks the text parser. Reading the PDF directly
+// sidesteps that: each column (name / qty / price) is a separate positioned run,
+// so we rebuild rows by their on-page coordinates and never depend on copied
+// spacing. Output is the same "Name qty $price" text the paste box expects.
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+
+async function pdfToExportText(arrayBuffer) {
+  const doc = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) }).promise;
+  const lines = [];
+  for (let p = 1; p <= doc.numPages; p++) {
+    const page = await doc.getPage(p);
+    const tc = await page.getTextContent();
+    // Bucket text runs into rows by their y-coordinate (within a few px).
+    const byY = new Map();
+    for (const it of tc.items) {
+      if (!it.str || !it.str.trim()) continue;
+      const x = it.transform[4], y = Math.round(it.transform[5]);
+      let key = null;
+      for (const k of byY.keys()) { if (Math.abs(k - y) <= 3) { key = k; break; } }
+      if (key === null) { key = y; byY.set(key, []); }
+      byY.get(key).push({ x, str: it.str });
+    }
+    // Top-to-bottom, each row left-to-right by x.
+    for (const y of [...byY.keys()].sort((a, b) => b - a)) {
+      let s = byY.get(y).sort((a, b) => a.x - b.x).map(f => f.str).join(' ').replace(/\s+/g, ' ').trim();
+      // Toast drops the first glyph of each page onto its own run ("B uffalo").
+      s = s.replace(/^([A-Za-z]) (?=[a-z])/, '$1');
+      if (s) lines.push(s);
+    }
+  }
+  return lines.join('\n');
+}
+
+async function handlePdf(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (typeof pdfjsLib === 'undefined') {
+    showStatus('PDF reader didn\'t load — check your connection and refresh, or paste the text instead.', 'error');
+    return;
+  }
+  showStatus(`Reading ${file.name}...`);
+  try {
+    const text = await pdfToExportText(await file.arrayBuffer());
+    const ta = document.getElementById('raw-this');
+    ta.value = text;
+    document.getElementById('card-this').classList.add('has-data');
+    const parsed = parsePaste(text);
+    const ok = parsed.items.length && parsed.dateRange;
+    showStatus(
+      `Loaded ${file.name} — ${parsed.items.length} items` +
+      (parsed.dateRange ? ` · ${parsed.dateRange}` : ' · NO date range found') +
+      (ok ? '. Review below, then upload.' : '. Something looks off — check the text box.'),
+      ok ? 'success' : 'error'
+    );
+  } catch (err) {
+    showStatus(`Couldn't read PDF: ${err.message} — try pasting the text instead.`, 'error');
+  }
+}
 
 // Fixed PDJ schedule — per riverpointeinn.com/menus (updated Oct 2026).
 // Names use Toast spellings so the chef viewer's name matching works
@@ -301,6 +377,7 @@ async function parseAndUpload() {
 
 function clearAll() {
   document.getElementById('raw-this').value = '';
+  const pf = document.getElementById('pdf-file'); if (pf) pf.value = '';
   document.getElementById('card-this').classList.remove('has-data');
   document.querySelectorAll('#manual-specials-body input').forEach(i => { i.value = ''; });
   showStatus('');
