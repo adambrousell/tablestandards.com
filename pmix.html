@@ -247,6 +247,14 @@ const KIDS_OWN_CATEGORY = true;
 // Unit price at/above which a by-the-bottle wine line gets the cellar marker in Somm view.
 const CELLAR_MIN = 150;
 
+/* UPDATED Dec 15: mapped week-of-Dec-7 uncategorized items.
+   - Winter Old Fashioned (~$22 seasonal cocktail) → 'cocktail'. "old fashioned"
+     isn't in the cocktail regex, same gap already noted for banana old fashioned.
+   - Van Winkle Family Reserve Rye (1.5oz) → 'spirit'. "rye" isn't in the spirit
+     regex, and the brand rule needs the "old rip van winkle" prefix, so the bare
+     "Van Winkle Family Reserve Rye" button misses both. Mirrors the existing
+     'van winkle 12 year' overrides. Both the (1.5oz) and plain spellings are
+     pinned in case Toast rings it either way. */
 /* UPDATED Nov 29: mapped week-of-Nov-23 (Thanksgiving) uncategorized items.
    - Creamed Spinach + Sub Side Salad → 'sides' (a holiday side dish and a $6
      side-salad substitution), mirroring the existing garlic spinach override.
@@ -406,6 +414,10 @@ const ITEM_OVERRIDES = {
   'thanksgiving 6 pk chenin blanc': 'retail',  // six-pack — unmistakably off-premise
   'thanksgiving btl vacqueryas': 'retail',     // Vacqueyras to-go bottle (Toast button misspells it)
   'thanksgiving btl guyon': 'retail',          // Domaine Guyon to-go bottle
+  // Week of Dec 7 uncategorized items — now fixed (Dec 15)
+  'winter old fashioned': 'cocktail',               // seasonal old fashioned (~$22) — "old fashioned" isn't in the cocktail regex; mirrors banana old fashioned
+  'van winkle family reserve rye (1.5oz)': 'spirit',// Van Winkle rye pour — "rye" isn't in the spirit regex and the brand rule needs the "old rip" prefix; mirrors the van winkle 12 year overrides
+  'van winkle family reserve rye': 'spirit',        // same pour without the oz note, in case Toast rings it that way
 };
 
 /* UPDATED Oct 5: Fondue Add-ons ($0 modifier ring) excluded */
