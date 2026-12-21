@@ -247,6 +247,14 @@ const KIDS_OWN_CATEGORY = true;
 // Unit price at/above which a by-the-bottle wine line gets the cellar marker in Somm view.
 const CELLAR_MIN = 150;
 
+/* UPDATED Dec 21: mapped week-of-Dec-14 uncategorized item.
+   - Georges Joillot Pommard VV 2021 ($120, 1 sold) → 'wine'. A cellar bottle rung
+     with no BTL: prefix and no bin number, and "pommard" wasn't in the wine regex
+     (only the exact 'retail pommard' override knew the word). Pinned by override,
+     given a WINE_SERVICE_OVERRIDES 'bottle' entry so the Somm split places it, and
+     \bpommard\b / \bvolnay\b added to the Burgundy wine rule so the next
+     unprefixed Côte de Beaune red doesn't land here again. "RETAIL Pommard" is
+     unaffected — its override and the /^retail\b/ rule both run first. */
 /* UPDATED Dec 15: mapped week-of-Dec-7 uncategorized items.
    - Winter Old Fashioned (~$22 seasonal cocktail) → 'cocktail'. "old fashioned"
      isn't in the cocktail regex, same gap already noted for banana old fashioned.
@@ -418,6 +426,9 @@ const ITEM_OVERRIDES = {
   'winter old fashioned': 'cocktail',               // seasonal old fashioned (~$22) — "old fashioned" isn't in the cocktail regex; mirrors banana old fashioned
   'van winkle family reserve rye (1.5oz)': 'spirit',// Van Winkle rye pour — "rye" isn't in the spirit regex and the brand rule needs the "old rip" prefix; mirrors the van winkle 12 year overrides
   'van winkle family reserve rye': 'spirit',        // same pour without the oz note, in case Toast rings it that way
+  // Week of Dec 14 uncategorized item — now fixed (Dec 21)
+  'georges joillot pommard vv 2021': 'wine',        // $120 red Burgundy bottle rung without BTL:/bin prefix — on-premise bottle, not the $360 RETAIL Pommard
+  'georges joillot pommard vv': 'wine',             // same bottle without the vintage, in case Toast rings it that way
 };
 
 /* UPDATED Oct 5: Fondue Add-ons ($0 modifier ring) excluded */
@@ -616,7 +627,7 @@ function categorize(name) {
   if (/d[']?yquem|latour pauillac|somm selection/.test(n)) return 'wine';
   if (/^gl:|^gl\s|^btl:|^btl\s|cremant|brut ros|moet|drappier|folle blanche|albarino|ladoucette|drouhin.*secondes|pouilly|peyrassol|moulin.*vent|cotes du rh|guyon 2022|routestock|route stock|chappellet mountain|haut l'artigue|haut-l|pazo das bruxas|gros plant|jean aubron|saint-cyrgues|costieres/.test(n)) return 'wine';
   if (/wine by the bottle|btg bottle|sancerre|meursault|chablis|puligny|cabernet sauv|pride mountain|ridge.*lytton|kistler|o'shaugh|aubert.*carneros|turley|ducru|chauvin 2019|smith haut lafitte|leon beyer|melville|chevillon|cathiard|camus-bruchon|agrapart|sulauze|domaine pierre martin|francois de la roche|lauverjat|manarine|lafarge|domaine guyon|drouhin.*cotes de beaune|joseph drouhin|o'shaughnessy|maitre de chai|le petit ducru|le petite smith|pessac|picpoul|lieu dit|fess parker|daniel rion|petitot|hautes co|phileandre|lynch bages|cantenac|sociando|solitude|la rame|saint cyr|morgon|giacometti|patrimonio|arnot-roberts|fullerton|jk carriere|hundred acre|screaming eagle|lavieille|isabelle garrault|julie et patrick/.test(n)) return 'wine';
-  if (/cotes? de nuits|nuits[- ]saint[- ]georges|gevrey|vosne|chambolle|\bsherry\b|\bmadeira\b|oloroso|amontillado|fino\b/.test(n)) return 'wine';
+  if (/cotes? de nuits|nuits[- ]saint[- ]georges|gevrey|vosne|chambolle|\bpommard\b|\bvolnay\b|\bsherry\b|\bmadeira\b|oloroso|amontillado|fino\b/.test(n)) return 'wine';
   if (/^\d{3,4}[:\s]|^b\d{2,4}\b|^2\d{3}[:\s]/.test(n)) return 'wine';
 
   // 7) Spirits
@@ -669,6 +680,9 @@ const WINE_SERVICE_OVERRIDES = {
   // by-the-glass range — so they read as pours, not bottles.
   'maison drouhin petit secondes chardonnay 2020': 'glass', // list BTG is $18 — $45 ring is a Coravin/premium pour or a mis-key, worth checking in Toast
   'white wine': 'glass',  // "White Wine" catch-all button — reads as a premium glass pour ($45)
+  // Pommard: $120 ea, no BTL:/bin prefix — a full bottle off the list. (Dec 21)
+  'georges joillot pommard vv 2021': 'bottle',
+  'georges joillot pommard vv': 'bottle',
   // Generic "BTG Bottles" button — full bottles of the by-the-glass-list wines
   // (the house/BTG program wines, which are also offered by the bottle), rung on
   // one catch-all button instead of the named SKU. Real guest bottle sales, but
